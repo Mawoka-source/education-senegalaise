@@ -7,6 +7,13 @@ const grid = document.getElementById("resourcesGrid");
 const resultsCount = document.getElementById("resultsCount");
 const searchInput = document.getElementById("searchInput");
 
+const modal = document.getElementById("articleModal");
+const modalClose = document.getElementById("modalClose");
+const modalBadges = document.getElementById("modalBadges");
+const modalTitle = document.getElementById("modalTitle");
+const modalDate = document.getElementById("modalDate");
+const modalBody = document.getElementById("modalBody");
+
 async function init() {
   try {
     const res = await fetch("data.json");
@@ -49,7 +56,7 @@ function render() {
           </div>`;
         actionHtml = `<a href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener" class="btn-action">Voir sur YouTube</a>`;
       } else if (item.type === "article") {
-        actionHtml = `<span class="badge badge-cat">Article</span>`;
+        actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Lire l'article</button>`;
       }
 
       return `
@@ -72,7 +79,46 @@ function render() {
     .join("");
 }
 
-// Gestion des clics sur les 4 cycles
+function openArticle(id) {
+  const item = allResources.find((r) => String(r.id) === String(id));
+  if (!item) return;
+
+  const level = item.level || "Élémentaire";
+  modalBadges.innerHTML = `
+    <span class="badge badge-level">${level}</span>
+    <span class="badge badge-cat">${item.category}</span>
+  `;
+  modalTitle.textContent = item.title;
+  modalDate.textContent = `Publié le ${item.date}`;
+  modalBody.textContent = item.content || item.description;
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeArticle() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+// Clic sur un bouton "Lire l'article"
+grid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".btn-read");
+  if (btn) openArticle(btn.dataset.id);
+});
+
+// Fermeture de la fenêtre modale
+modalClose.addEventListener("click", closeArticle);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeArticle();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal.classList.contains("open")) closeArticle();
+});
+
+// Filtres par cycle
 document.querySelectorAll(".level-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
@@ -82,7 +128,7 @@ document.querySelectorAll(".level-btn").forEach((btn) => {
   });
 });
 
-// Gestion des clics sur les types (PDF / Vidéo / Article)
+// Filtres par type
 document.querySelectorAll(".type-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));

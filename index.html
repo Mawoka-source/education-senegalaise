@@ -81,7 +81,17 @@
       <p>© 2026 Au Nom de l'Éducation Sénégalaise (A.N.E.S) — Partage pédagogique gratuit</p>
     </div>
   </footer>
-
+  
+  <!-- Fenêtre de lecture d'article -->
+  <div class="modal-overlay" id="articleModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
+      <div class="card-badges" id="modalBadges"></div>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-date" id="modalDate"></p>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
