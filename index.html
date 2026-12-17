@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Au Nom de l'Éducation Sénégalaise — Ressources, PDF & Vidéos</title>
-  <meta name="description" content="Fiches pédagogiques PDF, articles éducatifs et vidéos de cours pour enseignants, élèves et parents." />
+  <title>Au Nom de l'Éducation Sénégalaise — Ressources Pédagogiques</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="brand">
-      <img src="images/logo.png" alt="Logo A.N.E.S" class="site-logo" />
-      <div>
-        <h1>Au Nom de l'Éducation Sénégalaise</h1>
-        <p class="subtitle">Fiches PDF, articles pédagogiques et vidéos éducatives</p>
+    <div class="container header-content">
+      <div class="brand">
+        <img src="images/logo.png" alt="Logo A.N.E.S" class="site-logo" width="60" height="60" />
+        <div>
+          <h1>Au Nom de l'Éducation Sénégalaise</h1>
+          <p class="subtitle">Fiches PDF, leçons, évaluations et vidéos par cycle</p>
+        </div>
       </div>
-    </div>
       <a href="https://www.facebook.com/share/1G9YhN2AoL/" target="_blank" rel="noopener" class="btn-fb">
         Suivre sur Facebook
       </a>
@@ -23,41 +23,41 @@
   </header>
 
   <main class="container">
-    <section class="controls">
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Rechercher un cours, un niveau (CM1, CM2...), un PDF..."
-        aria-label="Rechercher une ressource"
-      />
-      <div class="filters" id="filterButtons">
-        <button class="filter-btn active" data-type="all">Tout</button>
-        <button class="filter-btn" data-type="pdf">Documents PDF</button>
-        <button class="filter-btn" data-type="video">Vidéos</button>
-        <button class="filter-btn" data-type="article">Articles</button>
+    <!-- Navigation par cycles -->
+    <section class="levels-section" aria-label="Cycles d'enseignement">
+      <div class="level-tabs" id="levelTabs">
+        <button class="level-btn active" data-level="all">Tous les cycles</button>
+        <button class="level-btn" data-level="Préscolaire">Préscolaire</button>
+        <button class="level-btn" data-level="Élémentaire">Élémentaire</button>
+        <button class="level-btn" data-level="Moyen">Moyen</button>
+        <button class="level-btn" data-level="Secondaire">Secondaire</button>
       </div>
     </section>
 
-    <section id="cardsGrid" class="cards-grid" aria-live="polite">
-      <!-- Les ressources sont chargées ici automatiquement depuis data.json -->
+    <!-- Recherche et filtres par type -->
+    <section class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Rechercher une fiche, une classe (ex: CM1, 3e) ou une matière..."
+      />
+      <div class="type-filters" id="typeFilters">
+        <button class="type-btn active" data-type="all">Tout</button>
+        <button class="type-btn" data-type="pdf">PDF</button>
+        <button class="type-btn" data-type="video">Vidéos</button>
+        <button class="type-btn" data-type="article">Articles</button>
+      </div>
     </section>
 
-    <p id="emptyMessage" class="empty-message hidden">
-      Aucune ressource ne correspond à votre recherche.
-    </p>
+    <!-- Compteur et grille de ressources -->
+    <p class="results-count" id="resultsCount"></p>
+    <section class="resources-grid" id="resourcesGrid"></section>
   </main>
-
-  <!-- Fenêtre modale pour lire un article ou regarder une vidéo -->
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <button id="closeModal" class="close-btn" aria-label="Fermer">&times;</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> Au Nom de l'Éducation Sénégalaise — Tous droits réservés.</p>
+      <p>© 2026 Au Nom de l'Éducation Sénégalaise (A.N.E.S) — Partage pédagogique gratuit</p>
     </div>
   </footer>
 
