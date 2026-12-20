@@ -461,3 +461,36 @@ body {
   font-size: 0.84rem;
   color: #64748b;
 }
+
+/* Filtres par classe (sous les cycles) */
+.class-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+}
+
+.class-btn {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: #475569;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.class-btn:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.class-btn.active {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+  color: #ffffff;
+}

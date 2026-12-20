@@ -1,13 +1,41 @@
 let allResources = [];
 let currentLevel = "all";
+let currentClass = "all";
 let currentType = "all";
 let searchQuery = "";
 
 const SITE_URL = "https://mawoka-source.github.io/education-senegalaise/";
 
+const CLASSES_BY_LEVEL = {
+  "Préscolaire": ["Petite Section", "Moyenne Section", "Grande Section"],
+  "Élémentaire": ["CI", "CP", "CE1", "CE2", "CM1", "CM2"],
+  "Moyen": ["6ème", "5ème", "4ème", "3ème"],
+  "Secondaire": ["Seconde", "Première", "Terminale"]
+};
+
+const CLASS_ALIASES = {
+  "Petite Section": ["petite section", "ps"],
+  "Moyenne Section": ["moyenne section", "ms"],
+  "Grande Section": ["grande section", "gs"],
+  "CI": ["ci"],
+  "CP": ["cp"],
+  "CE1": ["ce1"],
+  "CE2": ["ce2"],
+  "CM1": ["cm1"],
+  "CM2": ["cm2"],
+  "6ème": ["6ème", "6eme", "6e"],
+  "5ème": ["5ème", "5eme", "5e"],
+  "4ème": ["4ème", "4eme", "4e"],
+  "3ème": ["3ème", "3eme", "3e"],
+  "Seconde": ["seconde", "2nde", "2nd"],
+  "Première": ["première", "premiere", "1ère", "1ere", "1re"],
+  "Terminale": ["terminale", "tle", "term"]
+};
+
 const grid = document.getElementById("resourcesGrid");
 const resultsCount = document.getElementById("resultsCount");
 const searchInput = document.getElementById("searchInput");
+const classTabs = document.getElementById("classTabs");
 
 const modal = document.getElementById("articleModal");
 const modalClose = document.getElementById("modalClose");
@@ -39,14 +67,46 @@ function updateCounts() {
   });
 }
 
+function renderClassTabs() {
+  const classes = CLASSES_BY_LEVEL[currentLevel];
+  if (!classes) {
+    classTabs.style.display = "none";
+    classTabs.innerHTML = "";
+    return;
+  }
+
+  classTabs.style.display = "flex";
+  classTabs.innerHTML = [
+    `<button class="class-btn ${currentClass === "all" ? "active" : ""}" data-class="all">Toutes les classes</button>`,
+    ...classes.map(
+      (cls) =>
+        `<button class="class-btn ${currentClass === cls ? "active" : ""}" data-class="${cls}">${cls}</button>`
+    )
+  ].join("");
+}
+
+function matchesClass(item, selectedClass) {
+  if (selectedClass === "all") return true;
+  if (item.classe && item.classe.toLowerCase() === selectedClass.toLowerCase()) return true;
+
+  const haystack = `${item.category || ""} ${item.title || ""}`.toLowerCase();
+  const aliases = CLASS_ALIASES[selectedClass] || [selectedClass.toLowerCase()];
+
+  return aliases.some((alias) => {
+    const regex = new RegExp(`(^|[^a-zà-ÿ0-9])${alias}([^a-zà-ÿ0-9]|$)`, "i");
+    return regex.test(haystack);
+  });
+}
+
 function render() {
   const filtered = allResources.filter((item) => {
     const itemLevel = item.level || "Élémentaire";
     const matchLevel = currentLevel === "all" || itemLevel === currentLevel;
+    const matchClass = matchesClass(item, currentClass);
     const matchType = currentType === "all" || item.type === currentType;
-    const text = `${item.title} ${item.category} ${item.description} ${itemLevel}`.toLowerCase();
+    const text = `${item.title} ${item.category} ${item.description} ${itemLevel} ${item.classe || ""}`.toLowerCase();
     const matchSearch = text.includes(searchQuery.toLowerCase());
-    return matchLevel && matchType && matchSearch;
+    return matchLevel && matchClass && matchType && matchSearch;
   });
 
   resultsCount.textContent = `${filtered.length} ressource${filtered.length > 1 ? "s" : ""} affichée${filtered.length > 1 ? "s" : ""}`;
@@ -139,15 +199,29 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal.classList.contains("open")) closeArticle();
 });
 
+// Clic sur les cycles
 document.querySelectorAll(".level-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     currentLevel = btn.dataset.level;
+    currentClass = "all";
+    renderClassTabs();
     render();
   });
 });
 
+// Clic sur les classes
+classTabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".class-btn");
+  if (!btn) return;
+  classTabs.querySelectorAll(".class-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentClass = btn.dataset.class;
+  render();
+});
+
+// Clic sur les types
 document.querySelectorAll(".type-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
