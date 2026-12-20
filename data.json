@@ -1,5 +1,17 @@
 [
   {
+    "id": 5,
+    "type": "pdf",
+    "level": "Élémentaire",
+    "classe": "CI",
+    "title": "GUIDE CEB première étape",
+    "category": "Guide pédagogique",
+    "date": "20/12/2026",
+    "description": "Guide pédagogique de la première étape",
+    "url": "pdfs/guide-20version-20finale.pdf",
+    "size": "3,6 Mo"
+  },
+  {
     "id": 4,
     "type": "pdf",
     "title": "Evaluation 1er trimestre CM1",
