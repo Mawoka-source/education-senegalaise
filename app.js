@@ -36,6 +36,8 @@ const grid = document.getElementById("resourcesGrid");
 const resultsCount = document.getElementById("resultsCount");
 const searchInput = document.getElementById("searchInput");
 const classTabs = document.getElementById("classTabs");
+const themeToggle = document.getElementById("themeToggle");
+const backToTop = document.getElementById("backToTop");
 
 const modal = document.getElementById("articleModal");
 const modalClose = document.getElementById("modalClose");
@@ -44,7 +46,45 @@ const modalTitle = document.getElementById("modalTitle");
 const modalDate = document.getElementById("modalDate");
 const modalBody = document.getElementById("modalBody");
 
+// Vérifie si une date "JJ/MM/AAAA" a moins de 7 jours
+function isRecent(dateStr) {
+  if (!dateStr) return false;
+  const parts = dateStr.split("/");
+  if (parts.length !== 3) return false;
+  const pubDate = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+  const diffDays = (Date.now() - pubDate.getTime()) / (1000 * 60 * 60 * 24);
+  return diffDays >= 0 && diffDays <= 7;
+}
+
+// Gestion du Mode sombre
+function initTheme() {
+  const saved = localStorage.getItem("anes_theme");
+  if (saved === "dark") {
+    document.body.classList.add("dark-mode");
+    if (themeToggle) themeToggle.textContent = "☀️";
+  }
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-mode");
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+    localStorage.setItem("anes_theme", isDark ? "dark" : "light");
+  });
+}
+
+// Gestion du bouton Retour en haut
+if (backToTop) {
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 300);
+  });
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 async function init() {
+  initTheme();
   try {
     const res = await fetch("data.json");
     allResources = await res.json();
@@ -119,6 +159,8 @@ function render() {
   grid.innerHTML = filtered
     .map((item) => {
       const level = item.level || "Élémentaire";
+      const newBadge = isRecent(item.date) ? `<span class="badge badge-new">Nouveau</span>` : "";
+      const classBadge = item.classe && item.classe !== "Général" ? `<span class="badge badge-cat">${item.classe}</span>` : "";
       let mediaHtml = "";
       let actionHtml = "";
 
@@ -143,7 +185,9 @@ function render() {
         <article class="card" data-level="${level}">
           <div>
             <div class="card-badges">
+              ${newBadge}
               <span class="badge badge-level">${level}</span>
+              ${classBadge}
               <span class="badge badge-cat">${item.category}</span>
             </div>
             <h2>${item.title}</h2>
@@ -199,7 +243,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal.classList.contains("open")) closeArticle();
 });
 
-// Clic sur les cycles
 document.querySelectorAll(".level-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
@@ -211,7 +254,6 @@ document.querySelectorAll(".level-btn").forEach((btn) => {
   });
 });
 
-// Clic sur les classes
 classTabs.addEventListener("click", (e) => {
   const btn = e.target.closest(".class-btn");
   if (!btn) return;
@@ -221,7 +263,6 @@ classTabs.addEventListener("click", (e) => {
   render();
 });
 
-// Clic sur les types
 document.querySelectorAll(".type-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));

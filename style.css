@@ -494,3 +494,118 @@ body {
   border-color: var(--primary-light);
   color: #ffffff;
 }
+
+/* Actions d'en-tête & bouton mode sombre */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-theme {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-theme:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.05);
+}
+
+/* Badge "Nouveau" automatique */
+.badge-new {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #f59e0b;
+}
+
+/* Compteur de visites dans le pied de page */
+.visitor-counter {
+  margin-top: 0.65rem;
+}
+
+.visitor-counter img {
+  height: 22px;
+  border-radius: 4px;
+}
+
+/* Bouton Retour en haut */
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.15s ease;
+  z-index: 900;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--primary-light);
+}
+
+/* Mode sombre */
+body.dark-mode {
+  --bg: #0b1120;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .level-btn,
+body.dark-mode .class-btn,
+body.dark-mode .empty-state,
+body.dark-mode .modal-box {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .card h2,
+body.dark-mode .modal-body {
+  color: #f8fafc;
+}
+
+body.dark-mode .type-btn {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .badge-cat {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+body.dark-mode .modal-close {
+  background: #334155;
+  color: #f8fafc;
+}
