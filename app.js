@@ -3,6 +3,8 @@ let currentLevel = "all";
 let currentType = "all";
 let searchQuery = "";
 
+const SITE_URL = "https://mawoka-source.github.io/education-senegalaise/";
+
 const grid = document.getElementById("resourcesGrid");
 const resultsCount = document.getElementById("resultsCount");
 const searchInput = document.getElementById("searchInput");
@@ -18,10 +20,23 @@ async function init() {
   try {
     const res = await fetch("data.json");
     allResources = await res.json();
+    updateCounts();
     render();
   } catch (err) {
     grid.innerHTML = `<div class="empty-state">Impossible de charger les ressources pour le moment.</div>`;
   }
+}
+
+function updateCounts() {
+  const levels = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire"];
+  const allBadge = document.getElementById("count-all");
+  if (allBadge) allBadge.textContent = allResources.length;
+
+  levels.forEach((lvl) => {
+    const count = allResources.filter((item) => (item.level || "Élémentaire") === lvl).length;
+    const badge = document.getElementById(`count-${lvl}`);
+    if (badge) badge.textContent = count;
+  });
 }
 
 function render() {
@@ -59,6 +74,11 @@ function render() {
         actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Lire l'article</button>`;
       }
 
+      const shareMessage = encodeURIComponent(
+        `📚 ${item.title} (${level} • ${item.category})\nRessource gratuite disponible sur Au Nom de l'Éducation Sénégalaise :\n${SITE_URL}`
+      );
+      const whatsappBtn = `<a href="https://wa.me/?text=${shareMessage}" target="_blank" rel="noopener" class="btn-whatsapp" title="Partager cette ressource sur WhatsApp">Partager</a>`;
+
       return `
         <article class="card" data-level="${level}">
           <div>
@@ -72,7 +92,10 @@ function render() {
           </div>
           <div class="card-footer">
             <span>${item.date}</span>
-            ${actionHtml}
+            <div class="card-actions">
+              ${whatsappBtn}
+              ${actionHtml}
+            </div>
           </div>
         </article>`;
     })
@@ -103,13 +126,11 @@ function closeArticle() {
   document.body.style.overflow = "";
 }
 
-// Clic sur un bouton "Lire l'article"
 grid.addEventListener("click", (e) => {
   const btn = e.target.closest(".btn-read");
   if (btn) openArticle(btn.dataset.id);
 });
 
-// Fermeture de la fenêtre modale
 modalClose.addEventListener("click", closeArticle);
 modal.addEventListener("click", (e) => {
   if (e.target === modal) closeArticle();
@@ -118,7 +139,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modal.classList.contains("open")) closeArticle();
 });
 
-// Filtres par cycle
 document.querySelectorAll(".level-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
@@ -128,7 +148,6 @@ document.querySelectorAll(".level-btn").forEach((btn) => {
   });
 });
 
-// Filtres par type
 document.querySelectorAll(".type-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));

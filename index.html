@@ -22,6 +22,7 @@
   <meta property="og:image" content="https://mawoka-source.github.io/education-senegalaise/images/logo.png" />
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
 
   <!-- Gardez ici votre balise google-site-verification déjà présente -->
  
@@ -47,11 +48,21 @@
     <!-- Navigation par cycles -->
     <section class="levels-section" aria-label="Cycles d'enseignement">
       <div class="level-tabs" id="levelTabs">
-        <button class="level-btn active" data-level="all">Tous les cycles</button>
-        <button class="level-btn" data-level="Préscolaire">Préscolaire</button>
-        <button class="level-btn" data-level="Élémentaire">Élémentaire</button>
-        <button class="level-btn" data-level="Moyen">Moyen</button>
-        <button class="level-btn" data-level="Secondaire">Secondaire</button>
+        <button class="level-btn active" data-level="all">
+          Tous les cycles <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button class="level-btn" data-level="Préscolaire">
+          Préscolaire <span class="tab-count" id="count-Préscolaire">0</span>
+        </button>
+        <button class="level-btn" data-level="Élémentaire">
+          Élémentaire <span class="tab-count" id="count-Élémentaire">0</span>
+        </button>
+        <button class="level-btn" data-level="Moyen">
+          Moyen <span class="tab-count" id="count-Moyen">0</span>
+        </button>
+        <button class="level-btn" data-level="Secondaire">
+          Secondaire <span class="tab-count" id="count-Secondaire">0</span>
+        </button>
       </div>
     </section>
 
@@ -77,8 +88,28 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Au Nom de l'Éducation Sénégalaise (A.N.E.S) — Partage pédagogique gratuit</p>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>À propos de A.N.E.S</h3>
+        <p>
+          <strong>Au Nom de l'Éducation Sénégalaise</strong> est un espace de partage pédagogique gratuit
+          dédié aux enseignants, élèves et parents d'élèves du Sénégal, du Préscolaire au Secondaire.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Contenu disponible</h3>
+        <p>Fiches de préparation PDF, exercices, évaluations, leçons illustrées et vidéos éducatives classées par cycle.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Nous rejoindre &amp; Contact</h3>
+        <p>Une suggestion, une demande de fiche ou un lien à signaler ? Écrivez-nous directement sur notre page officielle.</p>
+        <a href="https://www.facebook.com/share/1G9YhN2AoL/" target="_blank" rel="noopener" class="footer-fb-link">
+          Page Facebook A.N.E.S →
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Au Nom de l'Éducation Sénégalaise (A.N.E.S) — Tous droits réservés</p>
     </div>
   </footer>
   
