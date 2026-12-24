@@ -1,5 +1,16 @@
 [
   {
+    "id": 6,
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Groupes WhatsApp",
+    "title": "A.N.E.S 2",
+    "category": "Général",
+    "date": "24/12/2026",
+    "description": "Groupe qui regroupe enseignants, parents et autorités éducatives en vue de la valorisation de l'école SN",
+    "url": "https://chat.whatsapp.com/JG6gpfZQy0eBwcBmQUBVyb"
+  },
+  {
     "id": 5,
     "type": "pdf",
     "level": "Élémentaire",
