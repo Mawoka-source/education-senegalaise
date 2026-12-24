@@ -73,5 +73,170 @@
     "date": "08/12/2026",
     "description": "Méthode pratique en 3 étapes pour organiser les révisions hebdomadaires et suivre la progression des élèves.",
     "content": "La réussite au CFEE ne se joue pas au mois de mai, mais dès le premier trimestre grâce à une routine régulière.\nCommencez par diagnostiquer les lacunes en lecture-compréhension et en résolution de problèmes dès les premières semaines.\nPlanifiez ensuite un essai blanc chaque mois pour habituer les élèves à la gestion du temps et au format officiel des épreuves."
+  },
+  {
+    "id": 10,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Ministère de l'Éducation nationale (MEN)",
+    "category": "Portail officiel",
+    "description": "Site officiel du MEN : actualités, communiqués, calendriers scolaires et textes réglementaires.",
+    "url": "https://www.education.sn"
+  },
+  {
+    "id": 11,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Portail MIRADOR",
+    "category": "Carrière enseignant",
+    "description": "Plateforme officielle de gestion des carrières des enseignants (mouvement national, mutations, avancements, demandes d'actes).",
+    "url": "https://mirador.education.sn"
+  },
+  {
+    "id": 12,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "SIMEN (Système d'Information et de Management)",
+    "category": "Portail officiel",
+    "description": "Portail numérique du ministère pour la gestion scolaire et les services en ligne des établissements.",
+    "url": "https://simen.education.sn"
+  },
+  {
+    "id": 13,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Ministère de la Formation professionnelle (MFP)",
+    "category": "Formation professionnelle",
+    "description": "Informations sur les centres de formation, concours d'entrée, bourses et filières techniques au Sénégal.",
+    "url": "https://www.formation.gouv.sn"
+  },
+  {
+    "id": 14,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Ministère de l'Enseignement supérieur (MESRI)",
+    "category": "Enseignement supérieur",
+    "description": "Actualités universitaires, bourses d'études et programmes de l'enseignement supérieur.",
+    "url": "https://mesr.gouv.sn"
+  },
+  {
+    "id": 15,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Ministère de la Fonction publique",
+    "category": "Administration",
+    "description": "Textes officiels, statuts des fonctionnaires et avis de recrutement de l'État.",
+    "url": "https://fonctionpublique.gouv.sn"
+  },
+  {
+    "id": 16,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Office du Baccalauréat",
+    "category": "Examens",
+    "description": "Annales, textes officiels, inscriptions et résultats du Baccalauréat sénégalais.",
+    "url": "https://officedubac.sn"
+  },
+  {
+    "id": 17,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "Campusen (Orientation des bacheliers)",
+    "category": "Orientation",
+    "description": "Plateforme officielle d'orientation et d'inscription des nouveaux bacheliers dans les universités publiques.",
+    "url": "https://www.campusen.sn"
+  },
+  {
+    "id": 18,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "ENA Sénégal (École Nationale d'Administration)",
+    "category": "Concours",
+    "description": "Avis de concours directs et professionnels, conditions d'accès et résultats de l'ENA.",
+    "url": "https://ena.sn"
+  },
+  {
+    "id": 19,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "FASTEF (UCAD)",
+    "category": "Formation enseignants",
+    "description": "Faculté des Sciences et Technologies de l'Éducation et de la Formation (concours et formations des professeurs).",
+    "url": "https://fastef.ucad.sn"
+  },
+  {
+    "id": 20,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Ministères & Portails",
+    "title": "ENSETP (UCAD)",
+    "category": "Formation technique",
+    "description": "École Normale Supérieure d'Enseignement Technique et Professionnel.",
+    "url": "https://ensetp.ucad.sn"
+  },
+  {
+    "id": 21,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Autres liens",
+    "title": "Apprendre à la maison (MEN)",
+    "category": "Cours en ligne",
+    "description": "Plateforme officielle de cours numériques gratuits du primaire au secondaire.",
+    "url": "https://apprendre.education.sn"
+  },
+  {
+    "id": 22,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Autres liens",
+    "title": "FORCE-N",
+    "category": "Formations gratuites",
+    "description": "Programme national de formations gratuites et certifiantes aux métiers du numérique.",
+    "url": "https://forcen.sn"
+  },
+  {
+    "id": 23,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Autres liens",
+    "title": "UN-CHK (ex-UVS)",
+    "category": "Université numérique",
+    "description": "Université Numérique Cheikh Hamidou Kane : formations en ligne et ressources académiques.",
+    "url": "https://www.unchk.sn"
+  },
+  {
+    "id": 24,
+    "date": "24/12/2026",
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Autres liens",
+    "title": "Page Facebook A.N.E.S",
+    "category": "Communauté",
+    "description": "Rejoignez notre page officielle pour suivre nos publications quotidiennes et fiches pédagogiques.",
+    "url": "https://www.facebook.com/share/1G9YhN2AoL/"
   }
 ]
