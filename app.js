@@ -90,7 +90,7 @@ if (backToTop) {
 async function init() {
   initTheme();
   try {
-    const res = await fetch("data.json");
+    const res = await fetch("data.json?t=" + Date.now());
     allResources = await res.json();
     updateCounts();
     render();
@@ -100,7 +100,15 @@ async function init() {
 }
 
 function updateCounts() {
-  const levels = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire", "Concours", "Documents utiles", "Liens utiles"];
+  const levels = [
+    "Préscolaire",
+    "Élémentaire",
+    "Moyen",
+    "Secondaire",
+    "Concours",
+    "Documents utiles",
+    "Liens utiles"
+  ];
   const allBadge = document.getElementById("count-all");
   if (allBadge) allBadge.textContent = allResources.length;
 
@@ -121,7 +129,9 @@ function renderClassTabs() {
   }
 
   const allLabel =
-    currentLevel === "Concours" || currentLevel === "Documents utiles" || currentLevel === "Liens utiles"
+    currentLevel === "Concours" ||
+    currentLevel === "Documents utiles" ||
+    currentLevel === "Liens utiles"
       ? "Tout voir"
       : "Toutes les classes";
 
@@ -184,8 +194,7 @@ function render() {
         actionHtml = `<a href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener" class="btn-action">Voir sur YouTube</a>`;
       } else if (item.type === "article") {
         actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Lire l'article</button>`;
-      }
-	  } else if (item.type === "link") {
+      } else if (item.type === "link") {
         actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Ouvrir le lien →</a>`;
       }
 
