@@ -1,5 +1,16 @@
 [
   {
+    "id": 7,
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Groupes WhatsApp",
+    "title": "A.N.E.S Moyen-Secondaire",
+    "category": "Général",
+    "date": "24/12/2026",
+    "description": "Groupe dédié aux partages des ressources du moyen-secondaire",
+    "url": "https://chat.whatsapp.com/Kbmx4yTV2hC2nVMBMgy5lk"
+  },
+  {
     "id": 6,
     "type": "link",
     "level": "Liens utiles",
