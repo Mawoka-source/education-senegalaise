@@ -12,7 +12,8 @@ const CLASSES_BY_LEVEL = {
   "Moyen": ["6ème", "5ème", "4ème", "3ème"],
   "Secondaire": ["Seconde", "Première", "Terminale"],
   "Concours": ["CREM", "ENA", "FASTEF", "ENSETP", "Autres concours"],
-  "Documents utiles": ["Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"]
+  "Documents utiles": ["Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"],
+  "Liens utiles": ["Groupes WhatsApp", "Canal Telegram", "Ministères & Portails", "Autres liens"]
 };
 
 const CLASS_ALIASES = {
@@ -99,7 +100,7 @@ async function init() {
 }
 
 function updateCounts() {
-  const levels = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire", "Concours", "Documents utiles"];
+  const levels = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire", "Concours", "Documents utiles", "Liens utiles"];
   const allBadge = document.getElementById("count-all");
   if (allBadge) allBadge.textContent = allResources.length;
 
@@ -120,7 +121,7 @@ function renderClassTabs() {
   }
 
   const allLabel =
-    currentLevel === "Concours" || currentLevel === "Documents utiles"
+    currentLevel === "Concours" || currentLevel === "Documents utiles" || currentLevel === "Liens utiles"
       ? "Tout voir"
       : "Toutes les classes";
 
@@ -183,6 +184,9 @@ function render() {
         actionHtml = `<a href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener" class="btn-action">Voir sur YouTube</a>`;
       } else if (item.type === "article") {
         actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Lire l'article</button>`;
+      }
+	  } else if (item.type === "link") {
+        actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Ouvrir le lien →</a>`;
       }
 
       const shareMessage = encodeURIComponent(
