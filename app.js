@@ -10,7 +10,9 @@ const CLASSES_BY_LEVEL = {
   "Préscolaire": ["Petite Section", "Moyenne Section", "Grande Section"],
   "Élémentaire": ["CI", "CP", "CE1", "CE2", "CM1", "CM2"],
   "Moyen": ["6ème", "5ème", "4ème", "3ème"],
-  "Secondaire": ["Seconde", "Première", "Terminale"]
+  "Secondaire": ["Seconde", "Première", "Terminale"],
+  "Concours": ["CREM", "ENA", "FASTEF", "ENSETP", "Autres concours"],
+  "Documents utiles": ["Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"]
 };
 
 const CLASS_ALIASES = {
@@ -29,7 +31,11 @@ const CLASS_ALIASES = {
   "3ème": ["3ème", "3eme", "3e"],
   "Seconde": ["seconde", "2nde", "2nd"],
   "Première": ["première", "premiere", "1ère", "1ere", "1re"],
-  "Terminale": ["terminale", "tle", "term"]
+  "Terminale": ["terminale", "tle", "term"],
+  "CREM": ["crem"],
+  "ENA": ["ena"],
+  "FASTEF": ["fastef"],
+  "ENSETP": ["ensetp"]
 };
 
 const grid = document.getElementById("resourcesGrid");
@@ -46,7 +52,6 @@ const modalTitle = document.getElementById("modalTitle");
 const modalDate = document.getElementById("modalDate");
 const modalBody = document.getElementById("modalBody");
 
-// Vérifie si une date "JJ/MM/AAAA" a moins de 7 jours
 function isRecent(dateStr) {
   if (!dateStr) return false;
   const parts = dateStr.split("/");
@@ -56,7 +61,6 @@ function isRecent(dateStr) {
   return diffDays >= 0 && diffDays <= 7;
 }
 
-// Gestion du Mode sombre
 function initTheme() {
   const saved = localStorage.getItem("anes_theme");
   if (saved === "dark") {
@@ -73,7 +77,6 @@ if (themeToggle) {
   });
 }
 
-// Gestion du bouton Retour en haut
 if (backToTop) {
   window.addEventListener("scroll", () => {
     backToTop.classList.toggle("visible", window.scrollY > 300);
@@ -96,13 +99,14 @@ async function init() {
 }
 
 function updateCounts() {
-  const levels = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire"];
+  const levels = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire", "Concours", "Documents utiles"];
   const allBadge = document.getElementById("count-all");
   if (allBadge) allBadge.textContent = allResources.length;
 
   levels.forEach((lvl) => {
     const count = allResources.filter((item) => (item.level || "Élémentaire") === lvl).length;
-    const badge = document.getElementById(`count-${lvl}`);
+    const badgeId = `count-${lvl.replace(/\s+/g, "-")}`;
+    const badge = document.getElementById(badgeId);
     if (badge) badge.textContent = count;
   });
 }
@@ -115,9 +119,14 @@ function renderClassTabs() {
     return;
   }
 
+  const allLabel =
+    currentLevel === "Concours" || currentLevel === "Documents utiles"
+      ? "Tout voir"
+      : "Toutes les classes";
+
   classTabs.style.display = "flex";
   classTabs.innerHTML = [
-    `<button class="class-btn ${currentClass === "all" ? "active" : ""}" data-class="all">Toutes les classes</button>`,
+    `<button class="class-btn ${currentClass === "all" ? "active" : ""}" data-class="all">${allLabel}</button>`,
     ...classes.map(
       (cls) =>
         `<button class="class-btn ${currentClass === cls ? "active" : ""}" data-class="${cls}">${cls}</button>`
