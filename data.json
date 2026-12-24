@@ -1,5 +1,16 @@
 [
   {
+    "id": 8,
+    "type": "link",
+    "level": "Liens utiles",
+    "classe": "Groupes WhatsApp",
+    "title": "A.N.E.S Elementaire-Prescolaire",
+    "category": "Général",
+    "date": "24/12/2026",
+    "description": "Groupe dédié aux partages des ressources du prescolaire et de l'élémentaire.",
+    "url": "https://chat.whatsapp.com/DgpagbESVyUEgt4KoxgHGD"
+  },
+  {
     "id": 7,
     "type": "link",
     "level": "Liens utiles",
