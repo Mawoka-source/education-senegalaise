@@ -1,5 +1,16 @@
 [
   {
+    "id": 25,
+    "type": "video",
+    "level": "Communiqués",
+    "classe": "Général",
+    "title": "La grenouille qui se veut faire aussi grosse que le boeuf",
+    "category": "Général",
+    "date": "28/12/2026",
+    "description": "Fable de la Fontaine",
+    "youtubeId": "N3BRfgMCVMQ"
+  },
+  {
     "id": 9,
     "type": "link",
     "level": "Liens utiles",
