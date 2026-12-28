@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A.N.E.S — Au Nom de l'Éducation Sénégalaise</title>
-  <meta name="description" content="Portail gratuit de ressources pédagogiques pour le Sénégal : fiches PDF, évaluations, concours, textes officiels et liens utiles du Préscolaire au Secondaire." />
+  <meta name="description" content="Portail éducatif gratuit pour le Sénégal : cours, exercices, communiqués officiels, concours et liens utiles du Préscolaire au Secondaire." />
 
-  <!-- Aperçu réseaux sociaux / WhatsApp -->
   <meta property="og:title" content="Au Nom de l'Éducation Sénégalaise (A.N.E.S)" />
-  <meta property="og:description" content="Bibliothèque pédagogique gratuite : fiches PDF, évaluations, concours et liens utiles pour les enseignants, élèves et parents du Sénégal." />
+  <meta property="og:description" content="Portail pédagogique sénégalais : cours, exercices, communiqués officiels, concours et ressources gratuites." />
   <meta property="og:image" content="https://mawoka-source.github.io/education-senegalaise/images/logo.png" />
   <meta property="og:url" content="https://mawoka-source.github.io/education-senegalaise/" />
   <meta property="og:type" content="website" />
@@ -24,7 +23,7 @@
   <!-- Barre de navigation supérieure -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
+      <a href="#" id="brandHomeLink" class="brand">
         <img src="images/logo.png" alt="Logo A.N.E.S" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-title">A.N.E.S</span>
@@ -33,7 +32,7 @@
       </a>
 
       <div class="header-actions">
-        <button id="themeToggle" class="btn-theme" aria-label="Activer le mode sombre" title="Mode sombre / clair">🌙</button>
+        <button id="themeToggle" class="btn-theme" aria-label="Mode sombre" title="Mode sombre / clair">🌙</button>
         <a href="https://www.facebook.com/share/1G9YhN2AoL/" target="_blank" rel="noopener" class="btn-fb">
           Page Facebook
         </a>
@@ -41,14 +40,13 @@
     </div>
   </header>
 
-  <!-- Bandeau d'accueil (Hero) avec recherche centrée -->
+  <!-- Bandeau d'accueil -->
   <section class="hero">
     <div class="container hero-inner">
-      <span class="hero-kicker">Bibliothèque pédagogique ouverte • Sénégal</span>
-      <h1>Ressources éducatives, concours et outils officiels</h1>
+      <span class="hero-kicker">Portail Éducatif &amp; Ressources • Sénégal</span>
+      <h1>Au Nom de l'Éducation Sénégalaise</h1>
       <p>
-        Accédez gratuitement aux fiches de préparation, évaluations, sujets de concours
-        et portails officiels classés par cycle et par classe.
+        Cours, exercices classés par classe, communiqués officiels, sujets de concours et portails institutionnels.
       </p>
 
       <div class="search-wrapper">
@@ -56,7 +54,7 @@
           type="search"
           id="searchInput"
           class="search-box"
-          placeholder="Rechercher une fiche, une classe (CM1, 3ème...), un concours (CREM, ENA)..."
+          placeholder="Rechercher un cours, un exercice (CM1, 3ème...), un communiqué ou un concours..."
           aria-label="Rechercher une ressource"
         />
       </div>
@@ -66,11 +64,11 @@
   <!-- Contenu principal -->
   <main class="container main-content">
 
-    <!-- Onglets de cycles et rubriques -->
+    <!-- Barre de navigation des rubriques -->
     <section class="filters-panel">
       <div class="level-tabs" id="levelTabs">
         <button class="level-btn active" data-level="all">
-          Tous <span class="tab-count" id="count-all">0</span>
+          Accueil
         </button>
         <button class="level-btn" data-level="Préscolaire">
           Préscolaire <span class="tab-count" id="count-Préscolaire">0</span>
@@ -84,6 +82,9 @@
         <button class="level-btn" data-level="Secondaire">
           Secondaire <span class="tab-count" id="count-Secondaire">0</span>
         </button>
+        <button class="level-btn" data-level="Communiqués">
+          Communiqués <span class="tab-count" id="count-Communiqués">0</span>
+        </button>
         <button class="level-btn" data-level="Concours">
           Concours <span class="tab-count" id="count-Concours">0</span>
         </button>
@@ -95,44 +96,55 @@
         </button>
       </div>
 
-      <!-- Sous-filtres dynamiques (classes ou catégories) -->
+      <!-- Sous-filtres dynamiques : Classes ou Catégories -->
       <div class="class-tabs" id="classTabs" style="display: none;"></div>
 
-      <!-- Filtres par type de format + compteur de résultats -->
-      <div class="toolbar">
+      <!-- Sous-onglets Cours / Exercices pour les cycles scolaires -->
+      <div class="subcat-tabs" id="subcatTabs" style="display: none;">
+        <button class="subcat-btn active" data-subcat="all">Tout (Cours &amp; Exercices)</button>
+        <button class="subcat-btn" data-subcat="Cours">📘 Cours &amp; Fiches</button>
+        <button class="subcat-btn" data-subcat="Exercices">✍️ Exercices &amp; Évaluations</button>
+      </div>
+
+      <!-- Barre de filtres par format (visible hors accueil) -->
+      <div class="toolbar" id="toolbar" style="display: none;">
         <div class="type-tabs">
           <button class="type-btn active" data-type="all">Tout</button>
           <button class="type-btn" data-type="pdf">PDF</button>
+          <button class="type-btn" data-type="communique">Communiqués</button>
           <button class="type-btn" data-type="video">Vidéos</button>
           <button class="type-btn" data-type="article">Articles</button>
           <button class="type-btn" data-type="link">Liens web</button>
         </div>
-        <div id="resultsCount" class="results-count">Chargement...</div>
+        <div id="resultsCount" class="results-count"></div>
       </div>
     </section>
 
-    <!-- Grille des ressources -->
-    <section id="resourcesGrid" class="resources-grid"></section>
+    <!-- VUE 1 : Vraie Page d'Accueil Portail (remplace le fil type réseau social) -->
+    <section id="portalHome" class="portal-home"></section>
+
+    <!-- VUE 2 : Grille des ressources (visible quand on ouvre une rubrique ou qu'on recherche) -->
+    <section id="resourcesGrid" class="resources-grid" style="display: none;"></section>
 
   </main>
 
-  <!-- Pied de page institutionnel -->
+  <!-- Pied de page -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
         <h3>À propos de A.N.E.S</h3>
         <p>
-          <strong>Au Nom de l'Éducation Sénégalaise</strong> est un espace de partage pédagogique gratuit
+          <strong>Au Nom de l'Éducation Sénégalaise</strong> est un portail pédagogique gratuit
           dédié aux enseignants, élèves et parents d'élèves du Sénégal, du Préscolaire au Secondaire.
         </p>
       </div>
       <div class="footer-col">
-        <h3>Contenu disponible</h3>
-        <p>Fiches de préparation PDF, exercices, évaluations, concours, textes officiels et liens utiles classés par cycle.</p>
+        <h3>Rubriques du portail</h3>
+        <p>Cours et exercices par classe, communiqués officiels du MEN/MFP, concours, documents utiles et portails institutionnels.</p>
       </div>
       <div class="footer-col">
         <h3>Nous rejoindre &amp; Contact</h3>
-        <p>Une suggestion, une demande de fiche ou un lien à signaler ? Écrivez-nous directement sur notre page officielle.</p>
+        <p>Une suggestion, une demande de fiche ou un communiqué à partager ? Écrivez-nous sur notre page officielle.</p>
         <a href="https://www.facebook.com/share/1G9YhN2AoL/" target="_blank" rel="noopener" class="footer-fb-link">
           Page Facebook A.N.E.S →
         </a>
@@ -142,7 +154,7 @@
       <p>© 2026 Au Nom de l'Éducation Sénégalaise (A.N.E.S) — Tous droits réservés</p>
       <div class="visitor-counter">
         <img
-          src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fmawoka-source.github.io%2Feducation-senegalaise%2F&label=VISITES&countColor=%231e3a5f&labelColor=%230f172a"
+          src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fmawoka-source.github.io%2Feducation-senegalaise%2F&label=VISITES&countColor=%235a3111&labelColor=%23152e22"
           alt="Compteur de visites"
           loading="lazy"
         />
@@ -150,18 +162,18 @@
     </div>
   </footer>
 
-  <!-- Fenêtre modale pour lire les articles -->
+  <!-- Modale de lecture (Articles & Communiqués texte/image) -->
   <div id="articleModal" class="modal" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true">
       <button id="modalClose" class="modal-close" aria-label="Fermer">&times;</button>
       <div id="modalBadges" class="card-badges"></div>
       <h2 id="modalTitle" class="modal-title"></h2>
       <p id="modalDate" class="modal-date"></p>
+      <img id="modalImage" class="modal-image" alt="Image du communiqué" style="display: none;" />
       <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Bouton retour en haut -->
   <button id="backToTop" class="back-to-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
 
   <script src="app.js"></script>

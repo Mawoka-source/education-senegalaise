@@ -1,20 +1,35 @@
 let allResources = [];
 let currentLevel = "all";
 let currentClass = "all";
+let currentSubCat = "all";
 let currentType = "all";
 let searchQuery = "";
 
 const SITE_URL = "https://mawoka-source.github.io/education-senegalaise/";
+
+const SCHOOL_CYCLES = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire"];
 
 const CLASSES_BY_LEVEL = {
   "Préscolaire": ["Petite Section", "Moyenne Section", "Grande Section"],
   "Élémentaire": ["CI", "CP", "CE1", "CE2", "CM1", "CM2"],
   "Moyen": ["6ème", "5ème", "4ème", "3ème"],
   "Secondaire": ["Seconde", "Première", "Terminale"],
+  "Communiqués": ["Ministères (MEN / MFP)", "Avis de concours", "Examens", "Divers"],
   "Concours": ["CREM", "ENA", "FASTEF", "ENSETP", "Autres concours"],
   "Documents utiles": ["Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"],
   "Liens utiles": ["Groupes WhatsApp", "Canal Telegram", "Ministères & Portails", "Autres liens"]
 };
+
+const PORTAL_SECTIONS = [
+  { level: "Préscolaire", desc: "Cours, activités d'éveil et exercices (PS, MS, GS)." },
+  { level: "Élémentaire", desc: "Fiches de cours, exercices et évaluations du CI au CM2." },
+  { level: "Moyen", desc: "Cours, devoirs et annales BFEM de la 6ème à la 3ème." },
+  { level: "Secondaire", desc: "Cours, exercices et annales du Bac (2nde à Tle)." },
+  { level: "Communiqués", desc: "Communiqués officiels du ministère et avis de concours." },
+  { level: "Concours", desc: "Sujets et préparations CREM, ENA, FASTEF, ENSETP." },
+  { level: "Documents utiles", desc: "Guides pédagogiques, textes officiels et calendriers." },
+  { level: "Liens utiles", desc: "Portails officiels (MEN, Mirador), WhatsApp et Telegram." }
+];
 
 const CLASS_ALIASES = {
   "Petite Section": ["petite section", "ps"],
@@ -39,18 +54,23 @@ const CLASS_ALIASES = {
   "ENSETP": ["ensetp"]
 };
 
+const portalHome = document.getElementById("portalHome");
 const grid = document.getElementById("resourcesGrid");
+const toolbar = document.getElementById("toolbar");
 const resultsCount = document.getElementById("resultsCount");
 const searchInput = document.getElementById("searchInput");
 const classTabs = document.getElementById("classTabs");
+const subcatTabs = document.getElementById("subcatTabs");
 const themeToggle = document.getElementById("themeToggle");
 const backToTop = document.getElementById("backToTop");
+const brandHomeLink = document.getElementById("brandHomeLink");
 
 const modal = document.getElementById("articleModal");
 const modalClose = document.getElementById("modalClose");
 const modalBadges = document.getElementById("modalBadges");
 const modalTitle = document.getElementById("modalTitle");
 const modalDate = document.getElementById("modalDate");
+const modalImage = document.getElementById("modalImage");
 const modalBody = document.getElementById("modalBody");
 
 function isRecent(dateStr) {
@@ -63,8 +83,7 @@ function isRecent(dateStr) {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem("anes_theme");
-  if (saved === "dark") {
+  if (localStorage.getItem("anes_theme") === "dark") {
     document.body.classList.add("dark-mode");
     if (themeToggle) themeToggle.textContent = "☀️";
   }
@@ -95,23 +114,12 @@ async function init() {
     updateCounts();
     render();
   } catch (err) {
-    grid.innerHTML = `<div class="empty-state">Impossible de charger les ressources pour le moment.</div>`;
+    portalHome.innerHTML = `<div class="empty-state">Impossible de charger les ressources pour le moment.</div>`;
   }
 }
 
 function updateCounts() {
-  const levels = [
-    "Préscolaire",
-    "Élémentaire",
-    "Moyen",
-    "Secondaire",
-    "Concours",
-    "Documents utiles",
-    "Liens utiles"
-  ];
-  const allBadge = document.getElementById("count-all");
-  if (allBadge) allBadge.textContent = allResources.length;
-
+  const levels = Object.keys(CLASSES_BY_LEVEL);
   levels.forEach((lvl) => {
     const count = allResources.filter((item) => (item.level || "Élémentaire") === lvl).length;
     const badgeId = `count-${lvl.replace(/\s+/g, "-")}`;
@@ -120,20 +128,38 @@ function updateCounts() {
   });
 }
 
+function selectLevel(level) {
+  currentLevel = level;
+  currentClass = "all";
+  currentSubCat = "all";
+  currentType = "all";
+
+  document.querySelectorAll(".level-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.level === level);
+  });
+  document.querySelectorAll(".subcat-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.subcat === "all");
+  });
+  document.querySelectorAll(".type-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.type === "all");
+  });
+
+  renderClassTabs();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function renderClassTabs() {
   const classes = CLASSES_BY_LEVEL[currentLevel];
   if (!classes) {
     classTabs.style.display = "none";
     classTabs.innerHTML = "";
+    subcatTabs.style.display = "none";
     return;
   }
 
-  const allLabel =
-    currentLevel === "Concours" ||
-    currentLevel === "Documents utiles" ||
-    currentLevel === "Liens utiles"
-      ? "Tout voir"
-      : "Toutes les classes";
+  const isSchool = SCHOOL_CYCLES.includes(currentLevel);
+  const allLabel = isSchool ? "Toutes les classes" : "Tout voir";
 
   classTabs.style.display = "flex";
   classTabs.innerHTML = [
@@ -143,6 +169,9 @@ function renderClassTabs() {
         `<button class="class-btn ${currentClass === cls ? "active" : ""}" data-class="${cls}">${cls}</button>`
     )
   ].join("");
+
+  // Afficher les 2 onglets Cours / Exercices pour les cycles scolaires
+  subcatTabs.style.display = isSchool ? "flex" : "none";
 }
 
 function matchesClass(item, selectedClass) {
@@ -151,22 +180,159 @@ function matchesClass(item, selectedClass) {
 
   const haystack = `${item.category || ""} ${item.title || ""}`.toLowerCase();
   const aliases = CLASS_ALIASES[selectedClass] || [selectedClass.toLowerCase()];
-
   return aliases.some((alias) => {
     const regex = new RegExp(`(^|[^a-zà-ÿ0-9])${alias}([^a-zà-ÿ0-9]|$)`, "i");
     return regex.test(haystack);
   });
 }
 
+function matchesSubCat(item, selectedSubCat) {
+  if (selectedSubCat === "all") return true;
+  if (item.subcat) {
+    return item.subcat.toLowerCase() === selectedSubCat.toLowerCase();
+  }
+  const text = `${item.category || ""} ${item.title || ""}`.toLowerCase();
+  const isExercise = /(exercice|évaluation|evaluation|devoir|composition|sujet|corrigé|corrige|essai|test)/i.test(text);
+  return selectedSubCat === "Exercices" ? isExercise : !isExercise;
+}
+
+function buildCardHtml(item) {
+  const level = item.level || "Élémentaire";
+  const newBadge = isRecent(item.date) ? `<span class="badge badge-new">Nouveau</span>` : "";
+  const classBadge = item.classe && item.classe !== "Général" ? `<span class="badge badge-cat">${item.classe}</span>` : "";
+  const subcatBadge = item.subcat ? `<span class="badge badge-cat">${item.subcat}</span>` : "";
+  let mediaHtml = "";
+  let actionHtml = "";
+
+  if (item.type === "pdf") {
+    actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Télécharger (${item.size || "PDF"})</a>`;
+  } else if (item.type === "video") {
+    mediaHtml = `
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/${item.youtubeId}" allowfullscreen loading="lazy"></iframe>
+      </div>`;
+    actionHtml = `<a href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener" class="btn-action">Voir sur YouTube</a>`;
+  } else if (item.type === "article") {
+    actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Lire l'article</button>`;
+  } else if (item.type === "communique") {
+    if (item.image) {
+      mediaHtml = `<img src="${item.image}" alt="${item.title}" class="communique-thumb btn-read" data-id="${item.id}" loading="lazy" />`;
+    }
+    actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Voir le communiqué</button>`;
+  } else if (item.type === "link") {
+    actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Ouvrir le lien →</a>`;
+  }
+
+  const shareMessage = encodeURIComponent(
+    `📚 ${item.title} (${level} • ${item.category})\nDisponible sur Au Nom de l'Éducation Sénégalaise :\n${SITE_URL}`
+  );
+  const whatsappBtn = `<a href="https://wa.me/?text=${shareMessage}" target="_blank" rel="noopener" class="btn-whatsapp" title="Partager sur WhatsApp">Partager</a>`;
+
+  return `
+    <article class="card" data-level="${level}">
+      <div>
+        <div class="card-badges">
+          ${newBadge}
+          <span class="badge badge-level">${level}</span>
+          ${classBadge}
+          ${subcatBadge}
+          <span class="badge badge-cat">${item.category}</span>
+        </div>
+        <h2>${item.title}</h2>
+        ${mediaHtml}
+        <p>${item.description}</p>
+      </div>
+      <div class="card-footer">
+        <span>${item.date}</span>
+        <div class="card-actions">
+          ${whatsappBtn}
+          ${actionHtml}
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderPortalHome() {
+  const portalCardsHtml = PORTAL_SECTIONS.map((sec) => {
+    const count = allResources.filter((item) => (item.level || "Élémentaire") === sec.level).length;
+    return `
+      <button class="portal-card" data-open-level="${sec.level}">
+        <div>
+          <div class="portal-card-top">
+            <h3>${sec.level}</h3>
+            <span class="portal-card-count">${count}</span>
+          </div>
+          <p>${sec.desc}</p>
+        </div>
+        <span class="portal-card-link">Accéder à la rubrique →</span>
+      </button>`;
+  }).join("");
+
+  const communiques = allResources.filter((r) => r.level === "Communiqués" || r.type === "communique").slice(0, 3);
+  const communiquesSection = communiques.length
+    ? `
+      <div>
+        <div class="portal-section-header">
+          <h2 class="portal-section-title">Derniers communiqués &amp; avis officiels</h2>
+          <button class="portal-more-btn" data-open-level="Communiqués">Tous les communiqués →</button>
+        </div>
+        <div class="resources-grid">
+          ${communiques.map(buildCardHtml).join("")}
+        </div>
+      </div>`
+    : "";
+
+  const recentDocs = allResources.filter((r) => r.type !== "link").slice(0, 3);
+  const recentSection = recentDocs.length
+    ? `
+      <div>
+        <div class="portal-section-header">
+          <h2 class="portal-section-title">Dernières ressources ajoutées</h2>
+        </div>
+        <div class="resources-grid">
+          ${recentDocs.map(buildCardHtml).join("")}
+        </div>
+      </div>`
+    : "";
+
+  portalHome.innerHTML = `
+    <div>
+      <div class="portal-section-header">
+        <h2 class="portal-section-title">Explorer par cycle et rubrique</h2>
+      </div>
+      <div class="portal-grid">
+        ${portalCardsHtml}
+      </div>
+    </div>
+    ${communiquesSection}
+    ${recentSection}
+  `;
+}
+
 function render() {
+  const isHomeView = currentLevel === "all" && searchQuery.trim() === "";
+
+  if (isHomeView) {
+    toolbar.style.display = "none";
+    grid.style.display = "none";
+    portalHome.style.display = "flex";
+    renderPortalHome();
+    return;
+  }
+
+  portalHome.style.display = "none";
+  toolbar.style.display = "flex";
+  grid.style.display = "grid";
+
   const filtered = allResources.filter((item) => {
     const itemLevel = item.level || "Élémentaire";
     const matchLevel = currentLevel === "all" || itemLevel === currentLevel;
     const matchClass = matchesClass(item, currentClass);
+    const matchSubCat = SCHOOL_CYCLES.includes(currentLevel) ? matchesSubCat(item, currentSubCat) : true;
     const matchType = currentType === "all" || item.type === currentType;
-    const text = `${item.title} ${item.category} ${item.description} ${itemLevel} ${item.classe || ""}`.toLowerCase();
+    const text = `${item.title} ${item.category} ${item.description} ${itemLevel} ${item.classe || ""} ${item.subcat || ""}`.toLowerCase();
     const matchSearch = text.includes(searchQuery.toLowerCase());
-    return matchLevel && matchClass && matchType && matchSearch;
+    return matchLevel && matchClass && matchSubCat && matchType && matchSearch;
   });
 
   resultsCount.textContent = `${filtered.length} ressource${filtered.length > 1 ? "s" : ""} affichée${filtered.length > 1 ? "s" : ""}`;
@@ -176,56 +342,7 @@ function render() {
     return;
   }
 
-  grid.innerHTML = filtered
-    .map((item) => {
-      const level = item.level || "Élémentaire";
-      const newBadge = isRecent(item.date) ? `<span class="badge badge-new">Nouveau</span>` : "";
-      const classBadge = item.classe && item.classe !== "Général" ? `<span class="badge badge-cat">${item.classe}</span>` : "";
-      let mediaHtml = "";
-      let actionHtml = "";
-
-      if (item.type === "pdf") {
-        actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Télécharger (${item.size || "PDF"})</a>`;
-      } else if (item.type === "video") {
-        mediaHtml = `
-          <div class="video-wrapper">
-            <iframe src="https://www.youtube.com/embed/${item.youtubeId}" allowfullscreen loading="lazy"></iframe>
-          </div>`;
-        actionHtml = `<a href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener" class="btn-action">Voir sur YouTube</a>`;
-      } else if (item.type === "article") {
-        actionHtml = `<button class="btn-action btn-read" data-id="${item.id}">Lire l'article</button>`;
-      } else if (item.type === "link") {
-        actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Ouvrir le lien →</a>`;
-      }
-
-      const shareMessage = encodeURIComponent(
-        `📚 ${item.title} (${level} • ${item.category})\nRessource gratuite disponible sur Au Nom de l'Éducation Sénégalaise :\n${SITE_URL}`
-      );
-      const whatsappBtn = `<a href="https://wa.me/?text=${shareMessage}" target="_blank" rel="noopener" class="btn-whatsapp" title="Partager cette ressource sur WhatsApp">Partager</a>`;
-
-      return `
-        <article class="card" data-level="${level}">
-          <div>
-            <div class="card-badges">
-              ${newBadge}
-              <span class="badge badge-level">${level}</span>
-              ${classBadge}
-              <span class="badge badge-cat">${item.category}</span>
-            </div>
-            <h2>${item.title}</h2>
-            ${mediaHtml}
-            <p>${item.description}</p>
-          </div>
-          <div class="card-footer">
-            <span>${item.date}</span>
-            <div class="card-actions">
-              ${whatsappBtn}
-              ${actionHtml}
-            </div>
-          </div>
-        </article>`;
-    })
-    .join("");
+  grid.innerHTML = filtered.map(buildCardHtml).join("");
 }
 
 function openArticle(id) {
@@ -239,8 +356,16 @@ function openArticle(id) {
   `;
   modalTitle.textContent = item.title;
   modalDate.textContent = `Publié le ${item.date}`;
-  modalBody.textContent = item.content || item.description;
 
+  if (item.image) {
+    modalImage.src = item.image;
+    modalImage.style.display = "block";
+  } else {
+    modalImage.style.display = "none";
+    modalImage.src = "";
+  }
+
+  modalBody.textContent = item.content || item.description || "";
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -252,10 +377,26 @@ function closeArticle() {
   document.body.style.overflow = "";
 }
 
-grid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".btn-read");
-  if (btn) openArticle(btn.dataset.id);
+document.addEventListener("click", (e) => {
+  const readBtn = e.target.closest(".btn-read");
+  if (readBtn) {
+    openArticle(readBtn.dataset.id);
+    return;
+  }
+  const openLvlBtn = e.target.closest("[data-open-level]");
+  if (openLvlBtn) {
+    selectLevel(openLvlBtn.dataset.openLevel);
+  }
 });
+
+if (brandHomeLink) {
+  brandHomeLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    searchInput.value = "";
+    searchQuery = "";
+    selectLevel("all");
+  });
+}
 
 modalClose.addEventListener("click", closeArticle);
 modal.addEventListener("click", (e) => {
@@ -266,14 +407,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.querySelectorAll(".level-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".level-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentLevel = btn.dataset.level;
-    currentClass = "all";
-    renderClassTabs();
-    render();
-  });
+  btn.addEventListener("click", () => selectLevel(btn.dataset.level));
 });
 
 classTabs.addEventListener("click", (e) => {
@@ -282,6 +416,15 @@ classTabs.addEventListener("click", (e) => {
   classTabs.querySelectorAll(".class-btn").forEach((b) => b.classList.remove("active"));
   btn.classList.add("active");
   currentClass = btn.dataset.class;
+  render();
+});
+
+subcatTabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".subcat-btn");
+  if (!btn) return;
+  subcatTabs.querySelectorAll(".subcat-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentSubCat = btn.dataset.subcat;
   render();
 });
 
