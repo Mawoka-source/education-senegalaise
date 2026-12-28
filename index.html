@@ -3,55 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Au Nom de l'Éducation Sénégalaise — Ressources Pédagogiques</title>
-  <!-- Description pour Google -->
-  <meta
-    name="description"
-    content="Ressources pédagogiques gratuites au Sénégal : fiches PDF, leçons, évaluations et vidéos pour le Préscolaire, l'Élémentaire, le Moyen et le Secondaire."
-  />
+  <title>A.N.E.S — Au Nom de l'Éducation Sénégalaise</title>
+  <meta name="description" content="Portail gratuit de ressources pédagogiques pour le Sénégal : fiches PDF, évaluations, concours, textes officiels et liens utiles du Préscolaire au Secondaire." />
 
-  <!-- Aperçu pour Facebook et WhatsApp (Open Graph) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="og:url" content="https://mawoka-source.github.io/education-senegalaise/" />
-  <meta property="og:title" content="Au Nom de l'Éducation Sénégalaise — Ressources Pédagogiques" />
-  <meta
-    property="og:description"
-    content="Téléchargez gratuitement des fiches PDF, évaluations et vidéos éducatives classées par cycle : Préscolaire, Élémentaire, Moyen et Secondaire."
-  />
+  <!-- Aperçu réseaux sociaux / WhatsApp -->
+  <meta property="og:title" content="Au Nom de l'Éducation Sénégalaise (A.N.E.S)" />
+  <meta property="og:description" content="Bibliothèque pédagogique gratuite : fiches PDF, évaluations, concours et liens utiles pour les enseignants, élèves et parents du Sénégal." />
   <meta property="og:image" content="https://mawoka-source.github.io/education-senegalaise/images/logo.png" />
+  <meta property="og:url" content="https://mawoka-source.github.io/education-senegalaise/" />
+  <meta property="og:type" content="website" />
 
-  <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="images/logo.png" />
-
-  <!-- Gardez ici votre balise google-site-verification déjà présente -->
- 
-  <meta name="google-site-verification" content="L2AD1Eu3DXpFSkWbEoysdqEijLnr-Ra3xWY6U563o2E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- Barre de navigation supérieure -->
   <header class="site-header">
-    <div class="container header-content">
-      <div class="brand">
-        <img src="images/logo.png" alt="Logo A.N.E.S" class="site-logo" width="60" height="60" />
-        <div>
-          <h1>Au Nom de l'Éducation Sénégalaise</h1>
-          <p class="subtitle">Fiches PDF, leçons, évaluations et vidéos par cycle</p>
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Logo A.N.E.S" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">A.N.E.S</span>
+          <span class="brand-sub">Au Nom de l'Éducation Sénégalaise</span>
         </div>
-      </div>
-	<div class="header-actions">
-	  <button id="themeToggle" class="btn-theme" aria-label="Activer le mode sombre" title="Mode sombre / clair">🌙</button>
-      <a href="https://www.facebook.com/share/1G9YhN2AoL/" target="_blank" rel="noopener" class="btn-fb">
-        Suivre sur Facebook
       </a>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-theme" aria-label="Activer le mode sombre" title="Mode sombre / clair">🌙</button>
+        <a href="https://www.facebook.com/share/1G9YhN2AoL/" target="_blank" rel="noopener" class="btn-fb">
+          Page Facebook
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Navigation par cycles -->
-    <section class="levels-section" aria-label="Cycles d'enseignement">
+  <!-- Bandeau d'accueil (Hero) avec recherche centrée -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="hero-kicker">Bibliothèque pédagogique ouverte • Sénégal</span>
+      <h1>Ressources éducatives, concours et outils officiels</h1>
+      <p>
+        Accédez gratuitement aux fiches de préparation, évaluations, sujets de concours
+        et portails officiels classés par cycle et par classe.
+      </p>
+
+      <div class="search-wrapper">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="Rechercher une fiche, une classe (CM1, 3ème...), un concours (CREM, ENA)..."
+          aria-label="Rechercher une ressource"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main class="container main-content">
+
+    <!-- Onglets de cycles et rubriques -->
+    <section class="filters-panel">
       <div class="level-tabs" id="levelTabs">
         <button class="level-btn active" data-level="all">
-          Tous les cycles <span class="tab-count" id="count-all">0</span>
+          Tous <span class="tab-count" id="count-all">0</span>
         </button>
         <button class="level-btn" data-level="Préscolaire">
           Préscolaire <span class="tab-count" id="count-Préscolaire">0</span>
@@ -65,41 +84,39 @@
         <button class="level-btn" data-level="Secondaire">
           Secondaire <span class="tab-count" id="count-Secondaire">0</span>
         </button>
-		<button class="level-btn" data-level="Concours">
+        <button class="level-btn" data-level="Concours">
           Concours <span class="tab-count" id="count-Concours">0</span>
         </button>
         <button class="level-btn" data-level="Documents utiles">
           Documents utiles <span class="tab-count" id="count-Documents-utiles">0</span>
         </button>
-		<button class="level-btn" data-level="Liens utiles">
+        <button class="level-btn" data-level="Liens utiles">
           Liens utiles <span class="tab-count" id="count-Liens-utiles">0</span>
         </button>
       </div>
-	  <!-- Barre des classes (s'affiche quand on choisit un cycle) -->
-      <div class="class-tabs" id="classTabs" style="display: none;"></div>
-    </section>
 
-    <!-- Recherche et filtres par type -->
-    <section class="controls">
-      <input
-        type="search"
-        id="searchInput"
-        class="search-box"
-        placeholder="Rechercher une fiche, une classe (ex: CM1, 3e) ou une matière..."
-      />
-      <div class="type-filters" id="typeFilters">
-        <button class="type-btn active" data-type="all">Tout</button>
-        <button class="type-btn" data-type="pdf">PDF</button>
-        <button class="type-btn" data-type="video">Vidéos</button>
-        <button class="type-btn" data-type="article">Articles</button>
+      <!-- Sous-filtres dynamiques (classes ou catégories) -->
+      <div class="class-tabs" id="classTabs" style="display: none;"></div>
+
+      <!-- Filtres par type de format + compteur de résultats -->
+      <div class="toolbar">
+        <div class="type-tabs">
+          <button class="type-btn active" data-type="all">Tout</button>
+          <button class="type-btn" data-type="pdf">PDF</button>
+          <button class="type-btn" data-type="video">Vidéos</button>
+          <button class="type-btn" data-type="article">Articles</button>
+          <button class="type-btn" data-type="link">Liens web</button>
+        </div>
+        <div id="resultsCount" class="results-count">Chargement...</div>
       </div>
     </section>
 
-    <!-- Compteur et grille de ressources -->
-    <p class="results-count" id="resultsCount"></p>
-    <section class="resources-grid" id="resourcesGrid"></section>
+    <!-- Grille des ressources -->
+    <section id="resourcesGrid" class="resources-grid"></section>
+
   </main>
 
+  <!-- Pied de page institutionnel -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
@@ -111,7 +128,7 @@
       </div>
       <div class="footer-col">
         <h3>Contenu disponible</h3>
-        <p>Fiches de préparation PDF, exercices, évaluations, leçons illustrées et vidéos éducatives classées par cycle.</p>
+        <p>Fiches de préparation PDF, exercices, évaluations, concours, textes officiels et liens utiles classés par cycle.</p>
       </div>
       <div class="footer-col">
         <h3>Nous rejoindre &amp; Contact</h3>
@@ -125,25 +142,28 @@
       <p>© 2026 Au Nom de l'Éducation Sénégalaise (A.N.E.S) — Tous droits réservés</p>
       <div class="visitor-counter">
         <img
-          src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fmawoka-source.github.io%2Feducation-senegalaise%2F&label=VISITES&countColor=%230f5132&labelColor=%231e293b"
+          src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fmawoka-source.github.io%2Feducation-senegalaise%2F&label=VISITES&countColor=%231e3a5f&labelColor=%230f172a"
           alt="Compteur de visites"
           loading="lazy"
         />
       </div>
     </div>
   </footer>
-  
-  <!-- Fenêtre de lecture d'article -->
-  <div class="modal-overlay" id="articleModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
-      <div class="card-badges" id="modalBadges"></div>
-      <h2 id="modalTitle"></h2>
-      <p class="modal-date" id="modalDate"></p>
-      <div class="modal-body" id="modalBody"></div>
+
+  <!-- Fenêtre modale pour lire les articles -->
+  <div id="articleModal" class="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button id="modalClose" class="modal-close" aria-label="Fermer">&times;</button>
+      <div id="modalBadges" class="card-badges"></div>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <p id="modalDate" class="modal-date"></p>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
+
+  <!-- Bouton retour en haut -->
   <button id="backToTop" class="back-to-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
   <script src="app.js"></script>
 </body>
 </html>
