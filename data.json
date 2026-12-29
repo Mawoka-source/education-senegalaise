@@ -79,11 +79,14 @@
   {
     "id": 3,
     "type": "article",
+    "level": "Élémentaire",
+    "classe": "Général",
     "title": "Comment réussir la préparation au CFEE dès le début d'année",
     "category": "Pédagogie • CM2",
     "date": "08/12/2026",
     "description": "Méthode pratique en 3 étapes pour organiser les révisions hebdomadaires et suivre la progression des élèves.",
-    "content": "La réussite au CFEE ne se joue pas au mois de mai, mais dès le premier trimestre grâce à une routine régulière.\nCommencez par diagnostiquer les lacunes en lecture-compréhension et en résolution de problèmes dès les premières semaines.\nPlanifiez ensuite un essai blanc chaque mois pour habituer les élèves à la gestion du temps et au format officiel des épreuves."
+    "subcat": "Cours",
+    "content": "La réussite au CFEE ne se joue pas au mois de mai, mais dès le premier trimestre grâce à une routine régulière.\nCommencez par diagnostiquer les lacunes en lecture-compréhension et en résolution de problèmes dès les premières semaines.\nPlanifiez ensuite un essai blanc chaque mois pour habituer les élèves à la gestion du temps et au format officiel des épreuves.\nAllez bonne chance à vous et à vos élèves."
   },
   {
     "id": 10,
