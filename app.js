@@ -75,6 +75,7 @@ const modalBadges = document.getElementById("modalBadges");
 const modalTitle = document.getElementById("modalTitle");
 const modalDate = document.getElementById("modalDate");
 const modalImage = document.getElementById("modalImage");
+const modalDocFrame = document.getElementById("modalDocFrame");
 const modalBody = document.getElementById("modalBody");
 
 function isRecent(dateStr) {
@@ -213,6 +214,10 @@ function buildCardHtml(item) {
   let actionHtml = "";
 
   if (item.type === "pdf") {
+    actionHtml = `
+      <button class="btn-read-online btn-preview" data-id="${item.id}">Lire en ligne</button>
+      <a href="${item.url}" download target="_blank" rel="noopener" class="btn-action">Télécharger (${item.size || "Doc"})</a>`;
+  }
     actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Télécharger (${item.size || "PDF"})</a>`;
   } else if (item.type === "video") {
     mediaHtml = `
@@ -383,16 +388,52 @@ function openArticle(id) {
   document.body.style.overflow = "hidden";
 }
 
+function openDocument(id) {
+  const item = allResources.find((r) => String(r.id) === String(id));
+  if (!item || !item.url) return;
+
+  const level = item.level || "Élémentaire";
+  modalBadges.innerHTML = `
+    <span class="badge badge-level">${level}</span>
+    <span class="badge badge-cat">${item.category}</span>
+  `;
+  modalTitle.textContent = item.title;
+  modalDate.textContent = `Publié le ${item.date}`;
+
+  modalImage.style.display = "none";
+  modalImage.src = "";
+  modalBody.textContent = "";
+
+  const fullUrl = item.url.startsWith("http") ? item.url : SITE_URL + item.url;
+  const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(fullUrl)}&embedded=true`;
+
+  modalDocFrame.src = viewerUrl;
+  modalDocFrame.style.display = "block";
+  modal.querySelector(".modal-box").classList.add("modal-wide");
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
 function closeArticle() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  modalDocFrame.style.display = "none";
+  modalDocFrame.src = "";
+  modal.querySelector(".modal-box").classList.remove("modal-wide");
 }
 
 document.addEventListener("click", (e) => {
   const readBtn = e.target.closest(".btn-read");
   if (readBtn) {
     openArticle(readBtn.dataset.id);
+    return;
+  }
+  const previewBtn = e.target.closest(".btn-preview");
+  if (previewBtn) {
+    openDocument(previewBtn.dataset.id);
     return;
   }
   const openLvlBtn = e.target.closest("[data-open-level]");
