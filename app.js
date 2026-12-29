@@ -15,6 +15,7 @@ const CLASSES_BY_LEVEL = {
   "Moyen": ["6ème", "5ème", "4ème", "3ème"],
   "Secondaire": ["Seconde", "Première", "Terminale"],
   "Communiqués": ["Ministères (MEN / MFP)", "Avis de concours", "Examens", "Divers"],
+  "Vidéos": ["Cours vidéo", "Histoire & Culture", "Méthodologie", "Divers"],
   "Concours": ["CREM", "ENA", "FASTEF", "ENSETP", "Autres concours"],
   "Documents utiles": ["Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"],
   "Liens utiles": ["Groupes WhatsApp", "Canal Telegram", "Ministères & Portails", "Autres liens"]
@@ -26,6 +27,7 @@ const PORTAL_SECTIONS = [
   { level: "Moyen", desc: "Cours, devoirs et annales BFEM de la 6ème à la 3ème." },
   { level: "Secondaire", desc: "Cours, exercices et annales du Bac (2nde à Tle)." },
   { level: "Communiqués", desc: "Communiqués officiels du ministère et avis de concours." },
+  { level: "Vidéos", desc: "Cours en vidéo, capsules historiques et révisions YouTube." },
   { level: "Concours", desc: "Sujets et préparations CREM, ENA, FASTEF, ENSETP." },
   { level: "Documents utiles", desc: "Guides pédagogiques, textes officiels et calendriers." },
   { level: "Liens utiles", desc: "Portails officiels (MEN, Mirador), WhatsApp et Telegram." }
@@ -121,7 +123,11 @@ async function init() {
 function updateCounts() {
   const levels = Object.keys(CLASSES_BY_LEVEL);
   levels.forEach((lvl) => {
-    const count = allResources.filter((item) => (item.level || "Élémentaire") === lvl).length;
+    const count = allResources.filter((item) =>
+      lvl === "Vidéos"
+        ? item.level === "Vidéos" || item.type === "video"
+        : (item.level || "Élémentaire") === lvl
+    ).length;
     const badgeId = `count-${lvl.replace(/\s+/g, "-")}`;
     const badge = document.getElementById(badgeId);
     if (badge) badge.textContent = count;
@@ -326,7 +332,11 @@ function render() {
 
   const filtered = allResources.filter((item) => {
     const itemLevel = item.level || "Élémentaire";
-    const matchLevel = currentLevel === "all" || itemLevel === currentLevel;
+    const matchLevel =
+      currentLevel === "all" ||
+      (currentLevel === "Vidéos"
+        ? itemLevel === "Vidéos" || item.type === "video"
+        : itemLevel === currentLevel);
     const matchClass = matchesClass(item, currentClass);
     const matchSubCat = SCHOOL_CYCLES.includes(currentLevel) ? matchesSubCat(item, currentSubCat) : true;
     const matchType = currentType === "all" || item.type === currentType;
