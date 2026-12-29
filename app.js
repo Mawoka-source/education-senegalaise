@@ -18,7 +18,8 @@ const CLASSES_BY_LEVEL = {
   "Vidéos": ["Cours vidéo", "Histoire & Culture", "Méthodologie", "Divers"],
   "Concours": ["CREM", "ENA", "FASTEF", "ENSETP", "Autres concours"],
   "Documents utiles": ["Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"],
-  "Liens utiles": ["Groupes WhatsApp", "Canal Telegram", "Ministères & Portails", "Autres liens"]
+  "Liens utiles": ["Groupes WhatsApp", "Canal Telegram", "Ministères & Portails", "Autres liens"],
+  "Logiciels et Applis": []
 };
 
 const PORTAL_SECTIONS = [
@@ -30,7 +31,8 @@ const PORTAL_SECTIONS = [
   { level: "Vidéos", desc: "Cours en vidéo, capsules historiques et révisions YouTube." },
   { level: "Concours", desc: "Sujets et préparations CREM, ENA, FASTEF, ENSETP." },
   { level: "Documents utiles", desc: "Guides pédagogiques, textes officiels et calendriers." },
-  { level: "Liens utiles", desc: "Portails officiels (MEN, Mirador), WhatsApp et Telegram." }
+  { level: "Liens utiles", desc: "Portails officiels (MEN, Mirador), WhatsApp et Telegram." },
+  { level: "Logiciels et Applis", desc: "Logiciels PC et applications mobiles conçus par A.N.E.S pour les enseignants et élèves." }
 ];
 
 const CLASS_ALIASES = {
@@ -157,7 +159,7 @@ function selectLevel(level) {
 
 function renderClassTabs() {
   const classes = CLASSES_BY_LEVEL[currentLevel];
-  if (!classes) {
+  if (!classes || classes.length === 0) {
     classTabs.style.display = "none";
     classTabs.innerHTML = "";
     subcatTabs.style.display = "none";
