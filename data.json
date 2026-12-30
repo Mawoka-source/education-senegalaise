@@ -1,5 +1,4 @@
-[
-  {
+[{
     "id": 28,
     "type": "communique",
     "level": "Communiqués",
@@ -7,8 +6,10 @@
     "title": "Site Web ANES",
     "category": "Général",
     "date": "30/12/2026",
-    "description": "ANES a atteint une autre dimension en créant saon propre site web",
-    "content": "ANES a atteint une autre dimension en créant saon propre site web"
+    "description": "ANES a atteint une autre dimension en créant son propre site web",
+    "content": "ANES a atteint une autre dimension en créant son propre site web",
+    "urgent": true,
+    "urgentUntil": "06/01/2027"
   },
   {
     "id": 27,
