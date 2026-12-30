@@ -119,7 +119,9 @@ async function init() {
     updateCounts();
     render();
   } catch (err) {
-    portalHome.innerHTML = `<div class="empty-state">Impossible de charger les ressources pour le moment.</div>`;
+    if (portalHome) {
+      portalHome.innerHTML = `<div class="empty-state">Impossible de charger les ressources pour le moment.</div>`;
+    }
   }
 }
 
@@ -179,7 +181,6 @@ function renderClassTabs() {
     )
   ].join("");
 
-  // Afficher les 2 onglets Cours / Exercices pour les cycles scolaires
   subcatTabs.style.display = isSchool ? "flex" : "none";
 }
 
@@ -217,8 +218,6 @@ function buildCardHtml(item) {
     actionHtml = `
       <button class="btn-read-online btn-preview" data-id="${item.id}">Lire en ligne</button>
       <a href="${item.url}" download target="_blank" rel="noopener" class="btn-action">Télécharger (${item.size || "Doc"})</a>`;
-  }
-    actionHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="btn-action">Télécharger (${item.size || "PDF"})</a>`;
   } else if (item.type === "video") {
     mediaHtml = `
       <div class="video-wrapper">
@@ -267,7 +266,11 @@ function buildCardHtml(item) {
 
 function renderPortalHome() {
   const portalCardsHtml = PORTAL_SECTIONS.map((sec) => {
-    const count = allResources.filter((item) => (item.level || "Élémentaire") === sec.level).length;
+    const count = allResources.filter((item) =>
+      sec.level === "Vidéos"
+        ? item.level === "Vidéos" || item.type === "video"
+        : (item.level || "Élémentaire") === sec.level
+    ).length;
     return `
       <button class="portal-card" data-open-level="${sec.level}">
         <div>
@@ -374,6 +377,12 @@ function openArticle(id) {
   modalTitle.textContent = item.title;
   modalDate.textContent = `Publié le ${item.date}`;
 
+  if (modalDocFrame) {
+    modalDocFrame.style.display = "none";
+    modalDocFrame.src = "";
+  }
+  modal.querySelector(".modal-box").classList.remove("modal-wide");
+
   if (item.image) {
     modalImage.src = item.image;
     modalImage.style.display = "block";
@@ -407,9 +416,11 @@ function openDocument(id) {
   const fullUrl = item.url.startsWith("http") ? item.url : SITE_URL + item.url;
   const viewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(fullUrl)}&embedded=true`;
 
-  modalDocFrame.src = viewerUrl;
-  modalDocFrame.style.display = "block";
-  modal.querySelector(".modal-box").classList.add("modal-wide");
+  if (modalDocFrame) {
+    modalDocFrame.src = viewerUrl;
+    modalDocFrame.style.display = "block";
+    modal.querySelector(".modal-box").classList.add("modal-wide");
+  }
 
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -420,8 +431,10 @@ function closeArticle() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
-  modalDocFrame.style.display = "none";
-  modalDocFrame.src = "";
+  if (modalDocFrame) {
+    modalDocFrame.style.display = "none";
+    modalDocFrame.src = "";
+  }
   modal.querySelector(".modal-box").classList.remove("modal-wide");
 }
 
