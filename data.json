@@ -13,17 +13,6 @@
     "size": "671 Ko"
   },
   {
-    "id": 26,
-    "type": "communique",
-    "level": "Communiqués",
-    "classe": "Général",
-    "title": "Nouveau site Web d'A.N.E.S",
-    "category": "Général",
-    "date": "30/12/2026",
-    "description": "Site pédagogique destinée à l'ensemble de la communauté éducative.",
-    "content": "A.N.E.S vient de crééer un site internet ou toute la famille pédagogique pourrait s'y retrouver."
-  },
-  {
     "id": 25,
     "type": "video",
     "level": "Communiqués",
