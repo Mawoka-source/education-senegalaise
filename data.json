@@ -1,5 +1,16 @@
 [
   {
+    "id": 28,
+    "type": "communique",
+    "level": "Communiqués",
+    "classe": "Général",
+    "title": "Site Web ANES",
+    "category": "Général",
+    "date": "30/12/2026",
+    "description": "ANES a atteint une autre dimension en créant saon propre site web",
+    "content": "ANES a atteint une autre dimension en créant saon propre site web"
+  },
+  {
     "id": 27,
     "type": "pdf",
     "level": "Élémentaire",
