@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administration Mobile — A.N.E.S</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <style>
+    :root {
+      --chalkboard: #1f4232;
+      --chalkboard-dark: #152e22;
+      --primary: #5a3111;
+      --primary-hover: #3f210a;
+      --gold: #c8963e;
+      --bg: #faf6ed;
+      --surface: #ffffff;
+      --text: #2b1d12;
+      --muted: #6e5c4f;
+      --border: #e6dcc8;
+      --danger: #b91c1c;
+      --danger-hover: #991b1b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 2.5rem;
+    }
+
+    header {
+      background: var(--chalkboard);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      padding: 0.9rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      object-fit: cover;
+    }
+
+    .brand h1 { font-size: 1.02rem; font-weight: 800; }
+    .brand p { font-size: 0.75rem; color: #f5dfb0; }
+
+    .header-btns { display: flex; gap: 0.45rem; }
+
+    .btn-sm {
+      border: none;
+      border-radius: 8px;
+      padding: 0.42rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-gold { background: var(--gold); color: #1a120b; }
+    .btn-dark { background: var(--chalkboard-dark); color: #f5dfb0; }
+
+    .container {
+      max-width: 820px;
+      margin: 1rem auto 0;
+      padding: 0 0.85rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: 0 2px 8px rgba(43, 29, 18, 0.05);
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      padding: 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--chalkboard);
+      color: #fff;
+      border-color: var(--chalkboard);
+    }
+
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .type-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.52rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .type-option input { display: none; }
+    .type-option.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 540px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .file-box {
+      background: var(--bg);
+      border: 1px dashed var(--gold);
+      border-radius: 9px;
+      padding: 0.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .file-box input[type="file"] {
+      width: 100%;
+      font-size: 0.85rem;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .urgent-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fff7f7;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .urgent-box label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0;
+      font-weight: 700;
+      color: #991b1b;
+      cursor: pointer;
+    }
+
+    .urgent-box select { width: auto; padding: 0.4rem 0.6rem; font-size: 0.85rem; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.82rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ede6d6;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .status {
+      padding: 0.75rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .status.info { display: block; background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+    .res-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+      margin-bottom: 0.65rem;
+      background: var(--bg);
+    }
+
+    .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .res-title { font-weight: 800; font-size: 0.93rem; }
+    .res-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.55rem; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+      background: var(--chalkboard);
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .badge-urgent { background: var(--danger); margin-left: 0.3rem; }
+
+    .res-actions { display: flex; gap: 0.5rem; }
+    .btn-edit, .btn-del {
+      flex: 1;
+      border: none;
+      border-radius: 7px;
+      padding: 0.48rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-edit { background: var(--chalkboard); }
+    .btn-del { background: var(--danger); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="images/logo.png" alt="Logo A.N.E.S" />
+      <div>
+        <h1>A.N.E.S Admin</h1>
+        <p id="headerStats">Publication mobile &amp; rapide</p>
+      </div>
+    </div>
+    <div class="header-btns">
+      <a href="index.html" target="_blank" class="btn-sm btn-gold">Voir site ↗</a>
+      <button id="logoutBtn" class="btn-sm btn-dark hidden">Quitter</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="statusBox" class="status"></div>
+
+  <!-- ÉCRAN DE CONNEXION (Clé secrète GitHub) -->
+  <section id="loginView" class="card">
+    <h2>Connexion sécurisée</h2>
+    <p class="hint" style="margin-bottom: 0.9rem;">
+      Saisissez votre clé secrète GitHub (Personal Access Token). Elle reste enregistrée uniquement sur votre téléphone.
+    </p>
+    <div class="field">
+      <label for="tokenInput">Clé secrète GitHub (Token)</label>
+      <input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off" />
+    </div>
+    <button id="loginBtn" class="btn-primary">Se connecter au portail A.N.E.S</button>
+  </section>
+
+  <!-- TABLEAU DE BORD ADMIN -->
+  <section id="appView" class="hidden">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabFormBtn">➕ Publier</button>
+      <button class="tab-btn" id="tabListBtn">📋 Ressources (<span id="listCount">0</span>)</button>
+    </div>
+
+    <!-- ONGLET 1 : FORMULAIRE -->
+    <div id="formPanel" class="card">
+      <h2 id="formHeading">Ajouter une nouvelle ressource</h2>
+
+      <div class="field">
+        <label>Type de contenu</label>
+        <div class="type-grid" id="typeGrid">
+          <label class="type-option selected"><input type="radio" name="resType" value="pdf" checked />PDF / Doc</label>
+          <label class="type-option"><input type="radio" name="resType" value="communique" />Communiqué</label>
+          <label class="type-option"><input type="radio" name="resType" value="video" />Vidéo</label>
+          <label class="type-option"><input type="radio" name="resType" value="article" />Article</label>
+          <label class="type-option"><input type="radio" name="resType" value="link" />Lien web</label>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="levelSelect">Cycle / Rubrique</label>
+          <select id="levelSelect"></select>
+        </div>
+        <div class="field">
+          <label for="classSelect">Classe / Catégorie</label>
+          <select id="classSelect"></select>
+        </div>
+      </div>
+
+      <div class="field" id="subcatField">
+        <label for="subcatSelect">Onglet de la classe</label>
+        <select id="subcatSelect">
+          <option value="Cours">Cours</option>
+          <option value="Exercices">Exercices</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="titleInput">Titre</label>
+        <input type="text" id="titleInput" placeholder="Ex. Composition CM1 - 1er trimestre" />
+      </div>
+
+      <div class="field">
+        <label for="catInput">Matière / Thème</label>
+        <input type="text" id="catInput" value="Évaluations" placeholder="Ex. Mathématiques, MEN, Concours..." />
+      </div>
+
+      <div class="field">
+        <label for="descInput">Description courte</label>
+        <textarea id="descInput" rows="2" placeholder="Résumé visible sur la carte..."></textarea>
+      </div>
+
+      <!-- CHAMPS DYNAMIQUES -->
+      <div class="field" id="docFileField">
+        <label for="docFileInput">Document depuis le téléphone (PDF, Word, Excel...)</label>
+        <div class="file-box">
+          <input type="file" id="docFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt" />
+          <p class="hint">Ou collez directement un lien ci-dessous (ex. Archive.org pour les gros fichiers).</p>
+        </div>
+        <input type="text" id="docUrlInput" placeholder="pdfs/mon-document.pdf ou https://..." />
+      </div>
+
+      <div class="field hidden" id="docSizeField">
+        <label for="docSizeInput">Taille (automatique si fichier choisi)</label>
+        <input type="text" id="docSizeInput" placeholder="Ex. 450 Ko" />
+      </div>
+
+      <div class="field hidden" id="imgFileField">
+        <label for="imgFileInput">Image du communiqué (optionnel)</label>
+        <div class="file-box">
+          <input type="file" id="imgFileInput" accept="image/*" />
+          <p class="hint">Sélectionnez une photo ou capture depuis votre galerie.</p>
+        </div>
+        <input type="text" id="imgPathInput" placeholder="images/communiques/..." />
+      </div>
+
+      <div class="field hidden" id="videoField">
+        <label for="videoInput">Lien ou ID YouTube</label>
+        <input type="text" id="videoInput" placeholder="https://youtu.be/..." />
+      </div>
+
+      <div class="field hidden" id="linkField">
+        <label for="linkInput">Adresse URL</label>
+        <input type="text" id="linkInput" placeholder="https://..." />
+      </div>
+
+      <div class="field hidden" id="contentField">
+        <label for="contentInput" id="contentLabel">Texte complet</label>
+        <textarea id="contentInput" rows="5" placeholder="Saisissez ou collez le texte ici..."></textarea>
+      </div>
+
+      <!-- OPTION À LA UNE -->
+      <div class="urgent-box">
+        <label>
+          <input type="checkbox" id="urgentCheck" />
+          Afficher À LA UNE (Urgent)
+        </label>
+        <select id="urgentDays">
+          <option value="3 jours">3 jours</option>
+          <option value="7 jours" selected>7 jours</option>
+          <option value="15 jours">15 jours</option>
+          <option value="30 jours">30 jours</option>
+          <option value="Permanent">Permanent</option>
+        </select>
+      </div>
+
+      <button id="submitBtn" class="btn-primary">Publier sur le site</button>
+      <button id="cancelEditBtn" class="btn-secondary hidden">Annuler la modification</button>
+    </div>
+
+    <!-- ONGLET 2 : LISTE DES RESSOURCES -->
+    <div id="listPanel" class="card hidden">
+      <div class="row-2" style="margin-bottom: 0.85rem;">
+        <input type="search" id="searchInput" placeholder="Rechercher un titre..." />
+        <select id="filterLevelSelect"></select>
+      </div>
+      <div id="resourcesList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const REPO_OWNER = "Mawoka-source";
+const REPO_NAME = "education-senegalaise";
+const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents`;
+
+const SCHOOL_CYCLES = ["Préscolaire", "Élémentaire", "Moyen", "Secondaire"];
+
+const LEVELS = [
+  "Préscolaire", "Élémentaire", "Moyen", "Secondaire",
+  "Communiqués", "Vidéos", "Concours",
+  "Documents utiles", "Liens utiles", "Logiciels et Applis"
+];
+
+const CLASSES_BY_LEVEL = {
+  "Préscolaire": ["Général", "Petite Section", "Moyenne Section", "Grande Section"],
+  "Élémentaire": ["Général", "CI", "CP", "CE1", "CE2", "CM1", "CM2"],
+  "Moyen": ["Général", "6ème", "5ème", "4ème", "3ème"],
+  "Secondaire": ["Général", "Seconde", "Première", "Terminale"],
+  "Communiqués": ["Général", "Ministères (MEN / MFP)", "Avis de concours", "Examens", "Divers"],
+  "Vidéos": ["Général", "Cours vidéo", "Histoire & Culture", "Méthodologie", "Divers"],
+  "Concours": ["Général", "CREM", "ENA", "FASTEF", "ENSETP", "Autres concours"],
+  "Documents utiles": ["Général", "Guides pédagogiques", "Textes officiels", "Administration", "Calendriers", "Divers"],
+  "Liens utiles": ["Général", "Groupes WhatsApp", "Canal Telegram", "Ministères & Portails", "Autres liens"],
+  "Logiciels et Applis": ["Général"]
+};
+
+let ghToken = localStorage.getItem("anes_gh_token") || "";
+let resources = [];
+let dataSha = "";
+let editingId = null;
+
+const $ = (id) => document.getElementById(id);
+
+function showStatus(msg, type = "info") {
+  const box = $("statusBox");
+  box.textContent = msg;
+  box.className = `status ${type}`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function hideStatus() {
+  $("statusBox").className = "status";
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const binary = atob(b64.replace(/\n/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function sanitizeFilename(filename) {
+  const dot = filename.lastIndexOf(".");
+  const ext = dot !== -1 ? filename.slice(dot).toLowerCase() : "";
+  const base = (dot !== -1 ? filename.slice(0, dot) : filename)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
+  return `${base || "fichier"}${ext}`;
+}
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} o`;
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} Ko`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} Mo`;
+}
+
+function formatDateFR(d = new Date()) {
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}/${d.getFullYear()}`;
+}
+
+function extractYoutubeId(text) {
+  text = text.trim();
+  const patterns = [
+    /(?:v=|\/)([0-9A-Za-z_-]{11})(?:[&?]|$)/,
+    /youtu\.be\/([0-9A-Za-z_-]{11})/,
+    /embed\/([0-9A-Za-z_-]{11})/
+  ];
+  for (const p of patterns) {
+    const m = text.match(p);
+    if (m) return m[1];
+  }
+  return text;
+}
+
+function getSelectedType() {
+  return document.querySelector('input[name="resType"]:checked').value;
+}
+
+function setSelectedType(val) {
+  document.querySelectorAll('input[name="resType"]').forEach((r) => {
+    r.checked = r.value === val;
+    r.parentElement.classList.toggle("selected", r.checked);
+  });
+  toggleDynamicFields();
+}
+
+function initSelects() {
+  $("levelSelect").innerHTML = LEVELS.map((l) => `<option value="${l}">${l}</option>`).join("");
+  $("levelSelect").value = "Élémentaire";
+
+  $("filterLevelSelect").innerHTML =
+    `<option value="Tous">Toutes les rubriques</option>` +
+    LEVELS.map((l) => `<option value="${l}">${l}</option>`).join("");
+
+  updateClasses();
+}
+
+function updateClasses() {
+  const level = $("levelSelect").value;
+  const classes = CLASSES_BY_LEVEL[level] || ["Général"];
+  const prev = $("classSelect").value;
+  $("classSelect").innerHTML = classes.map((c) => `<option value="${c}">${c}</option>`).join("");
+  $("classSelect").value = classes.includes(prev) ? prev : (level === "Élémentaire" ? "CM1" : classes[0]);
+  $("subcatField").classList.toggle("hidden", !SCHOOL_CYCLES.includes(level));
+}
+
+function toggleDynamicFields() {
+  const t = getSelectedType();
+  $("docFileField").classList.toggle("hidden", t !== "pdf");
+  $("docSizeField").classList.toggle("hidden", t !== "pdf");
+  $("imgFileField").classList.toggle("hidden", t !== "communique");
+  $("videoField").classList.toggle("hidden", t !== "video");
+  $("linkField").classList.toggle("hidden", t !== "link");
+  $("contentField").classList.toggle("hidden", t !== "communique" && t !== "article");
+  if (t === "communique") $("contentLabel").textContent = "Texte du communiqué";
+  if (t === "article") $("contentLabel").textContent = "Texte de l'article";
+}
+
+async function ghFetch(path, options = {}) {
+  const url = path.startsWith("http") ? path : `${API_BASE}/${path}`;
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      "Authorization": `Bearer ${ghToken}`,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.headers || {})
+    }
+  });
+  return res;
+}
+
+async function loadDataFromGitHub() {
+  const res = await ghFetch(`data.json?t=${Date.now()}`);
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error("Clé secrète invalide ou permissions insuffisantes (Contents: Read and write requis).");
+    }
+    throw new Error(`Erreur GitHub (${res.status}) lors du chargement de data.json.`);
+  }
+  const fileData = await res.json();
+  dataSha = fileData.sha;
+  const jsonStr = base64ToUtf8(fileData.content);
+  resources = JSON.parse(jsonStr);
+  renderList();
+}
+
+async function uploadBinaryToGitHub(folder, file) {
+  if (file.size > 25 * 1024 * 1024) {
+    throw new Error("Ce fichier dépasse 25 Mo. Utilisez plutôt Archive.org et collez le lien.");
+  }
+
+  let cleanName = sanitizeFilename(file.name);
+  let targetPath = `${folder}/${cleanName}`;
+
+  // Éviter d'écraser un fichier existant portant le même nom
+  const checkRes = await ghFetch(`${targetPath}?t=${Date.now()}`);
+  if (checkRes.ok) {
+    const dot = cleanName.lastIndexOf(".");
+    const suffix = "-" + String(Date.now()).slice(-4);
+    cleanName = dot !== -1 ? cleanName.slice(0, dot) + suffix + cleanName.slice(dot) : cleanName + suffix;
+    targetPath = `${folder}/${cleanName}`;
+  }
+
+  const base64Content = await fileToBase64(file);
+  const putRes = await ghFetch(targetPath, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `Ajout mobile : ${targetPath}`,
+      content: base64Content
+    })
+  });
+
+  if (!putRes.ok) {
+    const err = await putRes.json().catch(() => ({}));
+    throw new Error(`Échec envoi fichier (${putRes.status}) : ${err.message || ""}`);
+  }
+  return targetPath;
+}
+
+async function saveDataToGitHub(commitMsg) {
+  const formatted = JSON.stringify(resources, null, 2);
+  const putRes = await ghFetch("data.json", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: commitMsg,
+      content: utf8ToBase64(formatted),
+      sha: dataSha
+    })
+  });
+
+  if (!putRes.ok) {
+    const err = await putRes.json().catch(() => ({}));
+    throw new Error(`Échec sauvegarde data.json (${putRes.status}) : ${err.message || ""}`);
+  }
+  const result = await putRes.json();
+  dataSha = result.content.sha;
+}
+
+async function deleteRepoFile(path) {
+  try {
+    const check = await ghFetch(`${path}?t=${Date.now()}`);
+    if (!check.ok) return;
+    const info = await check.json();
+    await ghFetch(path, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Suppression mobile : ${path}`,
+        sha: info.sha
+      })
+    });
+  } catch (_) {}
+}
+
+function clearForm() {
+  editingId = null;
+  $("formHeading").textContent = "Ajouter une nouvelle ressource";
+  $("submitBtn").textContent = "Publier sur le site";
+  $("cancelEditBtn").classList.add("hidden");
+  $("titleInput").value = "";
+  $("descInput").value = "";
+  $("docFileInput").value = "";
+  $("docUrlInput").value = "";
+  $("docSizeInput").value = "";
+  $("imgFileInput").value = "";
+  $("imgPathInput").value = "";
+  $("videoInput").value = "";
+  $("linkInput").value = "";
+  $("contentInput").value = "";
+  $("urgentCheck").checked = false;
+  $("urgentDays").value = "7 jours";
+}
+
+function renderList() {
+  $("listCount").textContent = resources.length;
+  $("headerStats").textContent = `${resources.length} ressources en ligne`;
+
+  const q = $("searchInput").value.trim().toLowerCase();
+  const lvlFilter = $("filterLevelSelect").value;
+
+  const filtered = resources.filter((item) => {
+    const lvl = item.level || "Élémentaire";
+    if (lvlFilter !== "Tous" && lvl !== lvlFilter) return false;
+    if (q) {
+      const hay = `${item.title} ${lvl} ${item.classe || ""} ${item.subcat || ""} ${item.category || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    $("resourcesList").innerHTML = `<p class="hint" style="text-align:center; padding: 1.5rem 0;">Aucune ressource trouvée.</p>`;
+    return;
+  }
+
+  $("resourcesList").innerHTML = filtered.map((item) => {
+    const sub = item.subcat ? ` • ${escapeHtml(item.subcat)}` : "";
+    const urg = item.urgent ? `<span class="badge badge-urgent">À LA UNE</span>` : "";
+    return `
+      <div class="res-item">
+        <div class="res-top">
+          <div class="res-title">${escapeHtml(item.title)}</div>
+          <div><span class="badge">${escapeHtml(item.type)}</span>${urg}</div>
+        </div>
+        <div class="res-meta">${escapeHtml(item.level)} • ${escapeHtml(item.classe || "Général")}${sub} • ${escapeHtml(item.date)}</div>
+        <div class="res-actions">
+          <button class="btn-edit" onclick="startEdit(${item.id})">Modifier</button>
+          <button class="btn-del" onclick="deleteItem(${item.id})">Supprimer</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+window.startEdit = function (id) {
+  const item = resources.find((r) => r.id === id);
+  if (!item) return;
+
+  clearForm();
+  editingId = item.id;
+  setSelectedType(item.type || "pdf");
+  if (LEVELS.includes(item.level)) $("levelSelect").value = item.level;
+  updateClasses();
+  if (item.classe) $("classSelect").value = item.classe;
+  if (item.subcat) $("subcatSelect").value = item.subcat;
+
+  $("titleInput").value = item.title || "";
+  $("catInput").value = item.category || "Général";
+  $("descInput").value = item.description || "";
+  $("urgentCheck").checked = Boolean(item.urgent);
+
+  if (item.type === "pdf") {
+    $("docUrlInput").value = item.url || "";
+    $("docSizeInput").value = item.size || "";
+  } else if (item.type === "communique") {
+    $("imgPathInput").value = item.image || "";
+    $("contentInput").value = item.content || "";
+  } else if (item.type === "video") {
+    $("videoInput").value = item.youtubeId || "";
+  } else if (item.type === "article") {
+    $("contentInput").value = item.content || "";
+  } else if (item.type === "link") {
+    $("linkInput").value = item.url || "";
+  }
+
+  $("formHeading").textContent = `Modifier : ${item.title.slice(0, 28)}`;
+  $("submitBtn").textContent = "Enregistrer les modifications";
+  $("cancelEditBtn").classList.remove("hidden");
+  switchTab("form");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.deleteItem = async function (id) {
+  const item = resources.find((r) => r.id === id);
+  if (!item) return;
+  if (!confirm(`Supprimer définitivement « ${item.title} » ?`)) return;
+
+  try {
+    showStatus("Suppression en cours sur GitHub...", "info");
+    await loadDataFromGitHub();
+    const idx = resources.findIndex((r) => r.id === id);
+    if (idx === -1) return;
+
+    const removed = resources[idx];
+    resources.splice(idx, 1);
+    await saveDataToGitHub(`Suppression mobile : ${removed.title}`);
+
+    if (removed.type === "pdf" && removed.url && removed.url.startsWith("pdfs/")) {
+      await deleteRepoFile(removed.url);
+    }
+    if (removed.type === "communique" && removed.image && removed.image.startsWith("images/communiques/")) {
+      await deleteRepoFile(removed.image);
+    }
+
+    if (editingId === id) clearForm();
+    renderList();
+    showStatus(`« ${removed.title} » supprimé. Le site sera à jour d'ici 1 minute.`, "ok");
+  } catch (err) {
+    showStatus(err.message, "err");
+  }
+};
+
+function switchTab(tab) {
+  const isForm = tab === "form";
+  $("formPanel").classList.toggle("hidden", !isForm);
+  $("listPanel").classList.toggle("hidden", isForm);
+  $("tabFormBtn").classList.toggle("active", isForm);
+  $("tabListBtn").classList.toggle("active", !isForm);
+}
+
+async function handleSubmit() {
+  const t = getSelectedType();
+  const level = $("levelSelect").value;
+  const classe = $("classSelect").value;
+  const title = $("titleInput").value.trim();
+  const category = $("catInput").value.trim() || "Général";
+  const description = $("descInput").value.trim();
+
+  if (!title || !description) {
+    showStatus("Veuillez remplir au moins le titre et la description.", "err");
+    return;
+  }
+
+  $("submitBtn").disabled = true;
+  showStatus("Synchronisation et envoi vers GitHub...", "info");
+
+  try {
+    // Recharger la dernière version de data.json avant modification
+    await loadDataFromGitHub();
+
+    let itemId, itemDate, editIdx = -1;
+    if (editingId !== null) {
+      editIdx = resources.findIndex((r) => r.id === editingId);
+      if (editIdx === -1) throw new Error("Ressource introuvable (elle a peut-être été supprimée).");
+      itemId = resources[editIdx].id;
+      itemDate = resources[editIdx].date || formatDateFR();
+    } else {
+      itemId = resources.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
+      itemDate = formatDateFR();
+    }
+
+    const newItem = {
+      id: itemId,
+      type: t,
+      level,
+      classe,
+      title,
+      category,
+      date: itemDate,
+      description
+    };
+
+    if (SCHOOL_CYCLES.includes(level)) {
+      newItem.subcat = $("subcatSelect").value;
+    }
+
+    if ($("urgentCheck").checked) {
+      newItem.urgent = true;
+      const duree = $("urgentDays").value;
+      if (duree !== "Permanent") {
+        const nbJours = parseInt(duree, 10);
+        const fin = new Date();
+        fin.setDate(fin.getDate() + nbJours);
+        newItem.urgentUntil = formatDateFR(fin);
+      }
+    }
+
+    if (t === "pdf") {
+      const docFile = $("docFileInput").files[0];
+      let url = $("docUrlInput").value.trim();
+      let size = $("docSizeInput").value.trim();
+      if (docFile) {
+        showStatus("Envoi du document vers GitHub...", "info");
+        url = await uploadBinaryToGitHub("pdfs", docFile);
+        size = formatBytes(docFile.size);
+      }
+      if (!url) throw new Error("Sélectionnez un document ou collez un lien.");
+      newItem.url = url;
+      newItem.size = size || "Doc";
+    } else if (t === "communique") {
+      const imgFile = $("imgFileInput").files[0];
+      let imgPath = $("imgPathInput").value.trim();
+      const content = $("contentInput").value.trim();
+      if (imgFile) {
+        showStatus("Envoi de l'image du communiqué vers GitHub...", "info");
+        imgPath = await uploadBinaryToGitHub("images/communiques", imgFile);
+      }
+      if (!imgPath && !content) throw new Error("Ajoutez une image, un texte, ou les deux.");
+      if (imgPath) newItem.image = imgPath;
+      if (content) newItem.content = content;
+    } else if (t === "video") {
+      const rawYt = $("videoInput").value.trim();
+      if (!rawYt) throw new Error("Collez le lien ou l'ID YouTube.");
+      newItem.youtubeId = extractYoutubeId(rawYt);
+    } else if (t === "article") {
+      const content = $("contentInput").value.trim();
+      if (!content) throw new Error("Saisissez le contenu de l'article.");
+      newItem.content = content;
+    } else if (t === "link") {
+      let url = $("linkInput").value.trim();
+      if (!url) throw new Error("Collez l'adresse URL du lien.");
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      newItem.url = url;
+    }
+
+    if (editIdx !== -1) {
+      resources[editIdx] = newItem;
+    } else {
+      resources.unshift(newItem);
+    }
+
+    showStatus("Mise à jour du portail...", "info");
+    await saveDataToGitHub(`${editIdx !== -1 ? "Modification" : "Ajout"} mobile : ${title}`);
+    clearForm();
+    renderList();
+    showStatus(`Publié avec succès ! « ${title} » sera visible sur le site d'ici 1 minute.`, "ok");
+  } catch (err) {
+    showStatus(err.message, "err");
+  } finally {
+    $("submitBtn").disabled = false;
+  }
+}
+
+async function connect(token) {
+  ghToken = token.trim();
+  if (!ghToken) {
+    showStatus("Veuillez coller votre clé secrète GitHub.", "err");
+    return;
+  }
+  $("loginBtn").disabled = true;
+  showStatus("Vérification de la connexion...", "info");
+  try {
+    await loadDataFromGitHub();
+    localStorage.setItem("anes_gh_token", ghToken);
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    hideStatus();
+  } catch (err) {
+    localStorage.removeItem("anes_gh_token");
+    ghToken = "";
+    showStatus(err.message, "err");
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+}
+
+// Événements
+initSelects();
+
+$("loginBtn").addEventListener("click", () => connect($("tokenInput").value));
+$("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem("anes_gh_token");
+  ghToken = "";
+  $("tokenInput").value = "";
+  $("appView").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+  showStatus("Déconnecté.", "info");
+});
+
+document.querySelectorAll('input[name="resType"]').forEach((r) => {
+  r.addEventListener("change", () => {
+    document.querySelectorAll(".type-option").forEach((lbl) => lbl.classList.remove("selected"));
+    r.parentElement.classList.add("selected");
+    if (r.value === "communique" && editingId === null) {
+      $("levelSelect").value = "Communiqués";
+      updateClasses();
+    }
+    toggleDynamicFields();
+  });
+});
+
+$("levelSelect").addEventListener("change", updateClasses);
+$("docFileInput").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("docSizeInput").value = formatBytes(f.size);
+  if (!$("titleInput").value.trim()) {
+    $("titleInput").value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+  }
+});
+$("imgFileInput").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (!$("titleInput").value.trim()) {
+    $("titleInput").value = f.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+  }
+});
+
+$("submitBtn").addEventListener("click", handleSubmit);
+$("cancelEditBtn").addEventListener("click", clearForm);
+$("tabFormBtn").addEventListener("click", () => switchTab("form"));
+$("tabListBtn").addEventListener("click", () => switchTab("list"));
+$("searchInput").addEventListener("input", renderList);
+$("filterLevelSelect").addEventListener("change", renderList);
+
+if (ghToken) {
+  connect(ghToken);
+}
+</script>
+</body>
+</html>
