@@ -1,4 +1,19 @@
-[{
+[
+  {
+    "id": 29,
+    "type": "communique",
+    "level": "Communiqués",
+    "classe": "Ministères (MEN / MFP)",
+    "title": "FCDAP : Prolongation de la période de dépôt de dossiers et de recours jusqu'au 7 décembre",
+    "category": "Général",
+    "date": "30/12/2026",
+    "description": "FCDAP : Prolongation de la période de dépôt de dossiers et de recours jusqu'au 7 décembre",
+    "urgent": true,
+    "urgentUntil": "06/01/2027",
+    "image": "images/communiques/264200.jpg",
+    "content": "Le Ministère de l'Éducation nationale informe les Inspecteurs d'Académie que les inscriptions et les recours dans le cadre du FCDAP sont prolongés jusqu'au samedi 7 décembre 2027 à 18h. Les listes d'animateurs polyvalents publiées étant provisoires, les candidats non inscrits mais remplissant les conditions peuvent déposer leur dossier auprès de l'IEF de leur circonscription."
+  },
+  {
     "id": 28,
     "type": "communique",
     "level": "Communiqués",
