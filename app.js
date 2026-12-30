@@ -68,6 +68,7 @@ const subcatTabs = document.getElementById("subcatTabs");
 const themeToggle = document.getElementById("themeToggle");
 const backToTop = document.getElementById("backToTop");
 const brandHomeLink = document.getElementById("brandHomeLink");
+const urgentBanner = document.getElementById("urgentBanner");
 
 const modal = document.getElementById("articleModal");
 const modalClose = document.getElementById("modalClose");
@@ -85,6 +86,51 @@ function isRecent(dateStr) {
   const pubDate = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
   const diffDays = (Date.now() - pubDate.getTime()) / (1000 * 60 * 60 * 24);
   return diffDays >= 0 && diffDays <= 7;
+}
+
+function isUrgentActive(item) {
+  if (!item.urgent) return false;
+  if (!item.urgentUntil) return true;
+  const parts = item.urgentUntil.split("/");
+  if (parts.length !== 3) return true;
+  const expiry = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), 23, 59, 59);
+  return Date.now() <= expiry.getTime();
+}
+
+function renderUrgentBanner() {
+  if (!urgentBanner) return;
+  const urgentItems = allResources.filter(isUrgentActive);
+  if (urgentItems.length === 0) {
+    urgentBanner.style.display = "none";
+    urgentBanner.innerHTML = "";
+    return;
+  }
+
+  urgentBanner.style.display = "flex";
+  urgentBanner.innerHTML = urgentItems
+    .map((item) => {
+      let btnHtml = "";
+      if (item.type === "communique" || item.type === "article") {
+        btnHtml = `<button class="urgent-action btn-read" data-id="${item.id}">Lire maintenant →</button>`;
+      } else if (item.type === "pdf") {
+        btnHtml = `<button class="urgent-action btn-preview" data-id="${item.id}">Consulter le document →</button>`;
+      } else if (item.type === "link") {
+        btnHtml = `<a href="${item.url}" target="_blank" rel="noopener" class="urgent-action">Ouvrir le lien →</a>`;
+      } else if (item.type === "video") {
+        btnHtml = `<a href="https://youtu.be/${item.youtubeId}" target="_blank" rel="noopener" class="urgent-action">Voir la vidéo →</a>`;
+      }
+
+      return `
+        <div class="urgent-card">
+          <div class="urgent-info">
+            <span class="urgent-tag">🔴 À LA UNE • URGENT</span>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+          </div>
+          ${btnHtml}
+        </div>`;
+    })
+    .join("");
 }
 
 function initTheme() {
@@ -117,6 +163,7 @@ async function init() {
     const res = await fetch("data.json?t=" + Date.now());
     allResources = await res.json();
     updateCounts();
+	renderUrgentBanner();
     render();
   } catch (err) {
     if (portalHome) {
