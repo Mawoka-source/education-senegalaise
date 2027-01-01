@@ -1,5 +1,17 @@
 [
   {
+    "id": 31,
+    "type": "link",
+    "level": "Logiciels et Applis",
+    "classe": "Général",
+    "title": "ESSAIS CM2 — Gestion des examens blancs (Windows)",
+    "category": "Logiciel Windows",
+    "date": "01/01/2027",
+    "description": "Logiciel Windows dédié exclusivement à la gestion des examens blancs (essais) du CM2 pour la préparation au CFEE : saisie des notes, calculs automatiques, moyennes et classements. Essai gratuit de 30 minutes inclus.",
+    "urgent": true,
+    "url": "https://archive.org/download/setup-essais-cm-2_202612/Setup_ESSAIS_CM2.exe"
+  },
+  {
     "id": 30,
     "type": "link",
     "level": "Logiciels et Applis",
