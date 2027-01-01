@@ -1,5 +1,17 @@
 [
   {
+    "id": 30,
+    "type": "link",
+    "level": "Logiciels et Applis",
+    "classe": "Général",
+    "title": "Gestion de Classe PRO — Version PC (Windows)",
+    "category": "Logiciel Windows",
+    "date": "01/01/2027",
+    "description": "Logiciel complet de gestion de classe sur ordinateur : listes des élèves, évaluations, bulletins de notes, cartes scolaires, suivi des absences et gestion des mensualités pour les écoles privées.",
+    "urgent": true,
+    "url": "https://archive.org/download/installation-gestion-classe-pro-v-2.0_20261231/Installation-Gestion-Classe-PRO-v2.0.exe"
+  },
+  {
     "id": 29,
     "type": "communique",
     "level": "Communiqués",
