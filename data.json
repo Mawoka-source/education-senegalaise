@@ -1,5 +1,18 @@
 [
   {
+    "id": 32,
+    "type": "link",
+    "level": "Logiciels et Applis",
+    "classe": "Général",
+    "title": "Gestion de Classe PRO — Application Android (APK)",
+    "category": "Logiciel Windows",
+    "date": "01/01/2027",
+    "description": "Application mobile compagnon de Gestion de Classe PRO pour téléphone Android. Gérez vos élèves, et évaluations au quotidien directement depuis votre smartphone.",
+    "urgent": true,
+    "urgentUntil": "31/01/2027",
+    "url": "https://archive.org/download/gestion-de-classe-pro-android-anes/app-release.apk"
+  },
+  {
     "id": 31,
     "type": "link",
     "level": "Logiciels et Applis",
