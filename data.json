@@ -1,5 +1,18 @@
 [
   {
+    "id": 33,
+    "type": "pdf",
+    "level": "Élémentaire",
+    "classe": "CI",
+    "title": "Fiches classe de CI",
+    "category": "Fiches de préparation",
+    "date": "02/01/2027",
+    "description": "Fiches de préparation pour la classe de CI pour toutes les disciplines.",
+    "subcat": "Cours",
+    "url": "https://archive.org/download/fiches-ci/Fiches%20CI.zip",
+    "size": "Doc"
+  },
+  {
     "id": 32,
     "type": "link",
     "level": "Logiciels et Applis",
